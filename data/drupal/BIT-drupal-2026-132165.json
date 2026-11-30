@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-drupal-2026-132165",
+  "summary": "Drupal core - Highly critical - Remote code execution - SA-CORE-2026-017",
+  "details": "Missing Authentication for Critical Function vulnerability in Drupal Drupal core allows Exploiting Incorrectly Configured Access Control Security Levels. This issue affects Drupal core versions: from 0.0.0 to 10.6.22, from 11.0.0 to 11.3.22, from 11.4.0 to 11.4.13.",
+  "aliases": [
+    "CVE-2026-132165"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "drupal",
+        "purl": "pkg:bitnami/drupal"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "10.6.22"
+            },
+            {
+              "introduced": "11.0.0"
+            },
+            {
+              "fixed": "11.3.22"
+            },
+            {
+              "introduced": "11.4.0"
+            },
+            {
+              "fixed": "11.4.13"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Critical",
+    "cpes": [
+      "cpe:2.3:a:drupal:drupal:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132165"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-132165"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://www.drupal.org/sa-core-2026-017"
+    }
+  ],
+  "published": "2026-11-30T05:48:04.361Z",
+  "modified": "2026-11-30T06:12:44.179Z"
+}
