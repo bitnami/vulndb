@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-gitlab-2026-131867",
+  "summary": "Exposure of Sensitive System Information to an Unauthorized Control Sphere in GitLab",
+  "details": "GitLab has remediated an issue in GitLab CE/EE affecting all versions from 19.0 before 19.4.11, 19.5 before 19.5.9, and 19.6 before 19.6.2 that on instances with incoming email enabled could have allowed an authenticated user with CI job access to obtain sensitive information belonging to another user due to improper scope validation.",
+  "aliases": [
+    "CVE-2026-131867"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "gitlab",
+        "purl": "pkg:bitnami/gitlab"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:L/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "19.0.0"
+            },
+            {
+              "fixed": "19.4.11"
+            },
+            {
+              "introduced": "19.5.0"
+            },
+            {
+              "fixed": "19.5.9"
+            },
+            {
+              "introduced": "19.6.0"
+            },
+            {
+              "fixed": "19.6.2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:gitlab:gitlab:*:*:*:*:*:*:*:*",
+      "cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/638094"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131867"
+    }
+  ],
+  "published": "2026-12-02T18:11:12.696Z",
+  "modified": "2026-12-02T18:17:19.310Z"
+}
