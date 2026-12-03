@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-solr-2026-53672",
+  "summary": "Apache Solr: Zookeeper endpoint authorization bypass discloses security.json",
+  "details": "A bug related to the Zookeeper HTTP endpoints in Apache Solr allows an authenticated attacker with zk-read permission to read /security.json, bypassing the security-read authorization check. This may cause unauthorized read of credential hashes and authorization configuration.\n\nFor this attack to be successful, the following must be true\n  *  The system is secured with Solr's Basic Auth plugin\n  *  The attacker has gained direct network access to the Solr cluster\n  *  The attacker has obtained credentials for a user account with zk-read permission (which is recommended assigned to trusted admins only)\n\n\nUsers are recommended to upgrade to 9.11.0, 10.1.0 or a newer release.\nUsers who cannot upgrade immediately are recommended to assign the zk-read permission only to users who they entrust reading security.json.",
+  "aliases": [
+    "CVE-2026-53672"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "solr",
+        "purl": "pkg:bitnami/solr"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "8.11.1"
+            },
+            {
+              "fixed": "9.11.0"
+            },
+            {
+              "introduced": "10.0.0"
+            },
+            {
+              "fixed": "10.1.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:apache:solr:*:*:*:*:*:maven:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "http://www.openwall.com/lists/oss-security/2026/11/23/8"
+    },
+    {
+      "type": "WEB",
+      "url": "https://lists.apache.org/thread/k87w77v8rlchpybfwlgo3f75qlpgnpwj"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53672"
+    }
+  ],
+  "published": "2026-12-03T12:01:48.366Z",
+  "modified": "2026-12-03T12:16:32.260Z"
+}

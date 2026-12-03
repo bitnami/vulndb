@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-seaweedfs-2026-133463",
+  "summary": "SeaweedFS S3 API: Bucket policy not enforced on POST Object uploads — an S3 identity can overwrite another identity's data",
+  "details": "SeaweedFS is a distributed storage system for files and blobs. Prior to version 4.46, the S3 gateway does not evaluate bucket policies on POST Object uploads, which are multipart/form-data POST requests to the bucket. An authenticated S3 identity that a bucket policy restricts, such as to a key prefix or by source IP, can create or overwrite objects it is denied by sending the upload as a POST instead of a PUT. This issue has been fixed in version 4.46.",
+  "aliases": [
+    "CVE-2026-133463"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "seaweedfs",
+        "purl": "pkg:bitnami/seaweedfs"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "4.46.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:seaweedfs:seaweedfs:*:*:*:*:*:*:*:*",
+      "cpe:2.3:a:seaweedfs:seaweedfs:*:*:*:*:*:go:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/seaweedfs/seaweedfs/commit/77a9dd4b9ec31d2e9e3bde91f1e8d695b107d29a"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/seaweedfs/seaweedfs/releases/tag/4.46"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-qmx6-fpcw-q3xg"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133463"
+    }
+  ],
+  "published": "2026-12-03T12:01:16.625Z",
+  "modified": "2026-12-03T12:16:32.260Z"
+}
