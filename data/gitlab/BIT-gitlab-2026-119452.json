@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-gitlab-2026-119452",
+  "summary": "Session Fixation in GitLab",
+  "details": "GitLab has remediated an issue in GitLab CE/EE affecting all versions from 13.7.0 before 19.4.11, 19.5 before 19.5.9, and 19.6 before 19.6.2 that under certain conditions could have allowed an authenticated user with Maintainer-role permissions to obtain another user's authenticated session cookie and gain unauthorized access to that user's account due to improper session storage handling in the dependency proxy authentication flow when a redirect-pending state was triggered.",
+  "aliases": [
+    "CVE-2026-119452"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "gitlab",
+        "purl": "pkg:bitnami/gitlab"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:L"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "13.7.0"
+            },
+            {
+              "fixed": "19.4.11"
+            },
+            {
+              "introduced": "19.5.0"
+            },
+            {
+              "fixed": "19.5.9"
+            },
+            {
+              "introduced": "19.6.0"
+            },
+            {
+              "fixed": "19.6.2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:gitlab:gitlab:*:*:*:*:*:*:*:*",
+      "cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/637297"
+    },
+    {
+      "type": "WEB",
+      "url": "https://hackerone.com/reports/3964486"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119452"
+    }
+  ],
+  "published": "2026-12-05T12:10:31.257Z",
+  "modified": "2026-12-05T12:17:31.621Z"
+}
