@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-elk-2026-141152",
+  "summary": "Incorrect Authorization in Kibana Fleet",
+  "details": "An incorrect authorization vulnerability in Kibana Fleet allows a user with the Fleet Settings All sub-feature privilege in one space to delete shared global outputs, download sources, or Fleet Server hosts without authorization in every affected space. Deleting these objects can clear references in agent and package policies belonging to other spaces, causing unauthorized configuration changes. Kibana 8.19 deployments that explicitly enable the experimental useSpaceAwareness flag through xpack.fleet.enableExperimental are also vulnerable. That experimental configuration is outside the supported affected-version ranges covered by this advisory. No 8.19 fixed release is identified.",
+  "aliases": [
+    "CVE-2026-141152"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "elk",
+        "purl": "pkg:bitnami/elk"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "9.2.0"
+            },
+            {
+              "fixed": "9.4.8"
+            },
+            {
+              "introduced": "9.5.0"
+            },
+            {
+              "fixed": "9.5.5"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:elasticsearch:kibana:*:*:*:*:*:node.js:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://discuss.elastic.co/t/392138"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141152"
+    }
+  ],
+  "published": "2026-12-05T11:42:34.822Z",
+  "modified": "2026-12-05T12:17:31.621Z"
+}
