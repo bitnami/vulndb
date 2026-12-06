@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-ghost-2026-140405",
+  "summary": "Ghost 5.109.0 before 6.77.0 Members-only Content Exposure via Content API",
+  "details": "Ghost from 5.109.0 before 6.77.0 contains an information disclosure vulnerability that allows unauthenticated visitors to read members-only and paid content through the public Content API plaintext and excerpt fields. Attackers can query the Content API for posts beginning with a paywall card or containing member-restricted blocks to retrieve restricted text without a subscription.",
+  "aliases": [
+    "CVE-2026-140405"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "ghost",
+        "purl": "pkg:bitnami/ghost"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "5.109.0"
+            },
+            {
+              "fixed": "6.77.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:ghost:ghost:*:*:*:*:*:node.js:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/TryGhost/Ghost/security/advisories/GHSA-994c-84qf-j7q9"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140405"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/ghost-5.109.0-before-6.77.0-members-only-content-exposure-via-content-api"
+    }
+  ],
+  "published": "2026-12-06T05:53:59.596Z",
+  "modified": "2026-12-06T06:26:26.881Z"
+}
