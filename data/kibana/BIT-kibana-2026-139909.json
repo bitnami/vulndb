@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-kibana-2026-139909",
+  "summary": "Kibana Missing Authorization in Detection Rule Enablement",
+  "details": "A missing authorization issue was discovered in Kibana. An attacker with privileges to enable or disable detection rules could enable a rule containing endpoint response actions that they are not authorized to use. If a privileged user previously created a disabled rule with these actions, the attacker could cause those actions to execute on managed endpoints when the rule fires.\n\nA user with Saved Objects Management: All and Rules and Exceptions: Read with the Enable/Disable sub-feature can also import a crafted alert saved object containing an Endpoint response action and enable it. When the imported rule fires, the action executes without the corresponding Endpoint response-action privilege.",
+  "aliases": [
+    "CVE-2026-139909"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "kibana",
+        "purl": "pkg:bitnami/kibana"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "8.19.20"
+            },
+            {
+              "fixed": "8.19.26"
+            },
+            {
+              "introduced": "9.3.8"
+            },
+            {
+              "fixed": "9.5.7"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:elasticsearch:kibana:*:*:*:*:*:node.js:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://discuss.elastic.co/t/392145"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139909"
+    }
+  ],
+  "published": "2026-12-06T17:48:58.644Z",
+  "modified": "2026-12-06T18:17:21.745Z"
+}
