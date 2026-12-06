@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-kibana-2026-139870",
+  "summary": "Uncontrolled Resource Consumption in Kibana Leading to Denial of Service",
+  "details": "An issue was discovered in Kibana where a specially crafted request can lead to uncontrolled resource consumption. An authenticated attacker with Elasticsearch read privileges on at least one index that holds documents can supply an unbounded number of elements in a user-supplied input field to a specific product API endpoint. Processing this input causes Kibana to allocate an excessive amount of memory, which can exhaust available heap memory and crash the process, leading to a denial of service for all users.",
+  "aliases": [
+    "CVE-2026-139870"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "kibana",
+        "purl": "pkg:bitnami/kibana"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "8.19.0"
+            },
+            {
+              "fixed": "8.19.26"
+            },
+            {
+              "introduced": "9.0.0"
+            },
+            {
+              "fixed": "9.5.7"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:elasticsearch:kibana:*:*:*:*:*:node.js:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://discuss.elastic.co/t/392147"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139870"
+    }
+  ],
+  "published": "2026-12-06T05:58:14.598Z",
+  "modified": "2026-12-06T06:26:26.881Z"
+}

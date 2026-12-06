@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-elk-2026-139853",
+  "summary": "Kibana Missing Authorization Flaw",
+  "details": "A missing authorization flaw was discovered in Kibana when Fleet space awareness is enabled. An attacker with both Integrations: All and Fleet Agent policies: All privileges in one Kibana space can submit a specially crafted request to delete index templates and ingest pipelines belonging to an input package policy in another space. This can degrade data ingestion in the victim space.",
+  "aliases": [
+    "CVE-2026-139853"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "elk",
+        "purl": "pkg:bitnami/elk"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "9.1.0"
+            },
+            {
+              "fixed": "9.4.8"
+            },
+            {
+              "introduced": "9.5.0"
+            },
+            {
+              "fixed": "9.5.5"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:elasticsearch:kibana:*:*:*:*:*:node.js:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://discuss.elastic.co/t/392144"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139853"
+    }
+  ],
+  "published": "2026-12-06T05:50:39.012Z",
+  "modified": "2026-12-06T06:26:26.881Z"
+}
