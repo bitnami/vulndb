@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-kibana-2026-141147",
+  "summary": "Missing Authorization in Kibana",
+  "details": "A missing authorization vulnerability in Kibana allows a user with Stack Rules All privileges in one space to mark active Stack alerts in other spaces as untracked. Both the bulk-untrack and bulk-untrack-by-query operations lack the required space isolation; the by-query operation does not require the attacker to know a target alert UUID. This can suppress updates and actions for existing alerts outside the user's authorized space. Security detection alerts are not affected, and rule execution continues.",
+  "aliases": [
+    "CVE-2026-141147"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "kibana",
+        "purl": "pkg:bitnami/kibana"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "8.11.0"
+            },
+            {
+              "fixed": "8.19.20"
+            },
+            {
+              "introduced": "9.0.0"
+            },
+            {
+              "fixed": "9.4.5"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:elasticsearch:kibana:*:*:*:*:*:node.js:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://discuss.elastic.co/t/392163"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141147"
+    }
+  ],
+  "published": "2026-12-07T08:49:19.809Z",
+  "modified": "2026-12-07T09:19:05.789Z"
+}
