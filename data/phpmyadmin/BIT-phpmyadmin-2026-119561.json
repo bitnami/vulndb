@@ -2,7 +2,7 @@
   "schema_version": "1.6.2",
   "id": "BIT-phpmyadmin-2026-119561",
   "summary": "phpMyAdmin through 5.2.3 WebAuthn Two-Factor Authentication Bypass via CustomServer",
-  "details": "phpMyAdmin through 5.2.3 contains an authentication bypass vulnerability in CustomServer::parseAndValidateAssertionResponse() that never verifies WebAuthn assertion signatures against stored public keys. Attackers holding a victim's MySQL credentials can POST a crafted webauthn_request_response with matching challenge, origin, and rpIdHash to bypass the second factor and gain database privileges.",
+  "details": "phpMyAdmin through 5.2.3 without the web-auth/webauthn-lib library contains an authentication bypass vulnerability because CustomServer never verifies WebAuthn assertion signatures against stored public keys. Attackers holding a victim's MySQL credentials can POST a crafted webauthn_request_response with matching challenge, origin and rpIdHash to bypass the second factor.",
   "aliases": [
     "CVE-2026-119561"
   ],
@@ -67,5 +67,5 @@
     }
   ],
   "published": "2026-11-17T11:56:21.218Z",
-  "modified": "2026-11-17T12:14:43.364Z"
+  "modified": "2026-12-07T21:17:01.482Z"
 }
