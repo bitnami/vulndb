@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-elk-2026-139865",
+  "summary": "Missing Authorization in Kibana",
+  "details": "A missing authorization flaw in Kibana allows an authenticated user with low privileges to retrieve stream-derived output for data streams they are not authorized to read. An attacker who has read access to the Streams feature but no Elasticsearch index privileges on a target stream can call a specific internal product API endpoint to obtain completed onboarding data. This data may include raw sampled log fields from the target data stream, leading to an unauthorized loss of confidentiality.",
+  "aliases": [
+    "CVE-2026-139865"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "elk",
+        "purl": "pkg:bitnami/elk"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "9.4.0"
+            },
+            {
+              "fixed": "9.4.8"
+            },
+            {
+              "introduced": "9.5.0"
+            },
+            {
+              "fixed": "9.5.5"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:elasticsearch:kibana:*:*:*:*:*:node.js:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://discuss.elastic.co/t/392146"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139865"
+    }
+  ],
+  "published": "2026-12-08T14:41:42.954Z",
+  "modified": "2026-12-08T15:16:18.617Z"
+}
