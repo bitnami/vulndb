@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-kibana-2026-139906",
+  "summary": "Kibana Improper Neutralization of Special Elements in Data Query Logic",
+  "details": "An issue was discovered in Kibana where a user with privileges to create an index could supply a specially crafted index name. When the Kibana Index Management feature constructs a data query to retrieve index details, this malformed name is interpolated without proper quoting. As a result, the query fails, causing the Index Management user interface to degrade and become unavailable for all users viewing the affected indices.",
+  "aliases": [
+    "CVE-2026-139906"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "kibana",
+        "purl": "pkg:bitnami/kibana"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "9.3.1"
+            },
+            {
+              "fixed": "9.5.6"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:elasticsearch:kibana:*:*:*:*:*:node.js:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://discuss.elastic.co/t/392150"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139906"
+    }
+  ],
+  "published": "2026-12-09T17:43:31.530Z",
+  "modified": "2026-12-09T18:06:25.111Z"
+}
