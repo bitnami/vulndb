@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-kibana-2026-118499",
+  "summary": "Relative Path Traversal in Kibana Leading to Unauthorized Resource Deletion",
+  "details": "A relative path traversal vulnerability was identified in Kibana's Fleet output management functionality. An attacker with privileges to manage Fleet outputs could create a legitimate output and then use the update API to replace its identifier with a malicious path traversal payload. When an administrator subsequently attempts to delete this output through the Kibana interface, the deletion request is redirected to an unintended internal endpoint. This could result in the unauthorized deletion of workspaces, users, or other organizational resources. Exploitation requires an administrator to perform a delete action on the maliciously crafted Fleet output.",
+  "aliases": [
+    "CVE-2026-118499"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "kibana",
+        "purl": "pkg:bitnami/kibana"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:N/I:H/A:H"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "8.0.0"
+            },
+            {
+              "fixed": "8.19.22"
+            },
+            {
+              "introduced": "9.4.0"
+            },
+            {
+              "fixed": "9.4.8"
+            },
+            {
+              "introduced": "9.5.0"
+            },
+            {
+              "fixed": "9.5.5"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "High",
+    "cpes": [
+      "cpe:2.3:a:elasticsearch:kibana:*:*:*:*:*:node.js:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://discuss.elastic.co/t/392161"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118499"
+    }
+  ],
+  "published": "2026-12-09T20:50:34.225Z",
+  "modified": "2026-12-09T21:18:04.271Z"
+}
