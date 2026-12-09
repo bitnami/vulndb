@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-elasticsearch-2026-139851",
+  "summary": "Document-level Security Bypass in Elasticsearch Transform Configuration Migration",
+  "details": "Incorrect authorization in Elasticsearch transform configuration migration can bypass document-level security. An automatic migration of a transform configuration can drop the stored security headers associated with the transform. Subsequent source searches can run without the original user's document-level restrictions, allowing a user who can access the transform destination to obtain source documents they are not authorized to read.",
+  "aliases": [
+    "CVE-2026-139851"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "elasticsearch",
+        "purl": "pkg:bitnami/elasticsearch"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "8.18.0"
+            },
+            {
+              "fixed": "8.19.21"
+            },
+            {
+              "introduced": "9.0.0"
+            },
+            {
+              "fixed": "9.4.6"
+            },
+            {
+              "introduced": "9.5.0"
+            },
+            {
+              "fixed": "9.5.2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:elastic:elasticsearch:*:*:*:*:*:maven:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://discuss.elastic.co/t/392139"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139851"
+    }
+  ],
+  "published": "2026-12-08T23:41:08.697Z",
+  "modified": "2026-12-09T00:15:21.124Z"
+}
