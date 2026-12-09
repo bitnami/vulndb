@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-kibana-2026-139896",
+  "summary": "Kibana Uncontrolled Resource Consumption",
+  "details": "A vulnerability was identified in the Machine Learning feature of Kibana. An authenticated attacker with the required Machine Learning privileges could submit a specially crafted payload that leads to uncontrolled resource consumption. This can cause the Kibana process to crash, resulting in a denial of service.\n\nOn the 8.19 line from 8.19.21, the 9.4 line from 9.4.6, and the 9.5 line from 9.5.2, exploitation requires Machine Learning: All and an Elasticsearch cluster privilege that permits pipeline simulation, such as read_pipeline. On earlier affected releases, Machine Learning: Read is sufficient.",
+  "aliases": [
+    "CVE-2026-139896"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "kibana",
+        "purl": "pkg:bitnami/kibana"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "8.19.0"
+            },
+            {
+              "fixed": "8.19.26"
+            },
+            {
+              "introduced": "9.4.0"
+            },
+            {
+              "fixed": "9.5.7"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:elasticsearch:kibana:*:*:*:*:*:node.js:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://discuss.elastic.co/t/392154"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139896"
+    }
+  ],
+  "published": "2026-12-09T14:51:11.263Z",
+  "modified": "2026-12-09T15:19:58.290Z"
+}
