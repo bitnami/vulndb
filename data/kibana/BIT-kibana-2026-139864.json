@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-kibana-2026-139864",
+  "summary": "Kibana Fleet Agent Reporting Improper Neutralization of Special Elements in Data Query Logic",
+  "details": "A query construction issue was identified in Kibana's Fleet agent CSV report generation feature that could allow an attacker to bypass space restrictions. An authenticated user with Fleet reporting privileges in a single Kibana space could exploit this issue by submitting a specially crafted payload. This allows the user to generate a report containing the metadata of agents assigned to other spaces, potentially disclosing internal hostnames, IP addresses, and operational tags they are not authorized to view.",
+  "aliases": [
+    "CVE-2026-139864"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "kibana",
+        "purl": "pkg:bitnami/kibana"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "9.4.0"
+            },
+            {
+              "fixed": "9.4.8"
+            },
+            {
+              "introduced": "9.5.0"
+            },
+            {
+              "fixed": "9.5.5"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:elasticsearch:kibana:*:*:*:*:*:node.js:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://discuss.elastic.co/t/392162"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139864"
+    }
+  ],
+  "published": "2026-12-09T23:47:55.531Z",
+  "modified": "2026-12-10T00:17:59.658Z"
+}
