@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-mlflow-2026-142248",
+  "summary": "MLflow through 3.18.0 SSRF via AI Gateway LiteLLM aws_bedrock_runtime_endpoint",
+  "details": "MLflow through 3.18.0 contains a server-side request forgery vulnerability in the AI Gateway LiteLLM provider that allows gateway users to redirect upstream requests by supplying unchecked host parameters. Attackers can set aws_bedrock_runtime_endpoint in request payloads to loopback or private network addresses, making the MLflow server send provider requests to internal hosts.",
+  "aliases": [
+    "CVE-2026-142248"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "mlflow",
+        "purl": "pkg:bitnami/mlflow"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "3.18.1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:lfprojects:mlflow:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "FIX",
+      "url": "https://github.com/mlflow/mlflow/blob/v3.18.0/mlflow/gateway/providers/litellm.py#L114-L167"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/mlflow/mlflow/blob/v3.18.0/mlflow/utils/validation.py#L1187-L1193"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/mlflow/mlflow/commit/21a531c5328605ffc4446b32eae18a71331916a0"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142248"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://www.vulncheck.com/advisories/mlflow-through-3.18.0-ssrf-via-ai-gateway-litellm-aws-bedrock-runtime-endpoint"
+    }
+  ],
+  "published": "2026-12-10T05:54:25.631Z",
+  "modified": "2026-12-10T06:18:28.960Z"
+}

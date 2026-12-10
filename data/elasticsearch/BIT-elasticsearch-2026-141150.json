@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-elasticsearch-2026-141150",
+  "summary": "Elasticsearch Point-in-Time Authorization Bypass",
+  "details": "An authorization bypass vulnerability in Elasticsearch allows an authenticated user with read access to an index to manipulate a Point-in-Time (PIT) identifier. A crafted identifier can combine an authorized shard identifier with a reader context from another index, bypassing the required shard-consistency check and returning documents the user is not authorized to read. This advisory covers the unauthorized-read path.",
+  "aliases": [
+    "CVE-2026-141150"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "elasticsearch",
+        "purl": "pkg:bitnami/elasticsearch"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "7.10.0"
+            },
+            {
+              "fixed": "8.19.23"
+            },
+            {
+              "introduced": "9.0.0"
+            },
+            {
+              "fixed": "9.4.8"
+            },
+            {
+              "introduced": "9.5.0"
+            },
+            {
+              "fixed": "9.5.5"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:elastic:elasticsearch:*:*:*:*:*:maven:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://discuss.elastic.co/t/392140"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141150"
+    }
+  ],
+  "published": "2026-12-10T05:41:26.151Z",
+  "modified": "2026-12-10T06:18:28.960Z"
+}
