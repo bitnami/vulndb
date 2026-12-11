@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-parse-2026-137466",
+  "summary": "Parse Server before 9.12.0 LiveQuery Denial of Service via List Constraints",
+  "details": "Parse Server before 9.12.0 matches $in, $nin, $all and $containedBy constraints in LiveQuery with a cost proportional to the product of the constraint list size and the saved array size. A client that can subscribe to a class and save objects in it can use large lists and arrays to block the event loop for seconds or longer, stalling LiveQuery and, when it runs in the same process, Parse Server.",
+  "aliases": [
+    "CVE-2026-137466"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "parse",
+        "purl": "pkg:bitnami/parse"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "9.12.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "High",
+    "cpes": [
+      "cpe:2.3:a:parseplatform:parse-server:*:*:*:*:*:node.js:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/parse-community/parse-server/security/advisories/GHSA-f6wh-8wcf-xfv8"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137466"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/parse-server-before-9.12.0-alpha.2-livequery-denial-of-service-via-list-constraints"
+    }
+  ],
+  "published": "2026-12-11T20:58:24.858Z",
+  "modified": "2026-12-11T21:17:35.220Z"
+}
