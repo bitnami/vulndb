@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-postgis-2026-144604",
+  "summary": "PostGIS through 3.7.0 Out-of-Bounds Read via ST_Reclass Range Parsing",
+  "details": "PostGIS through 3.7.0 contains an out-of-bounds read vulnerability in RASTER_reclass that allows low-privileged database roles to crash the server by supplying a range consisting only of a bracket. Attackers can call ST_Reclass with a crafted reclass expression like '(:1' to read past the token array, triggering SIGSEGV and a cluster restart that drops all sessions.",
+  "aliases": [
+    "CVE-2026-144604"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "postgis",
+        "purl": "pkg:bitnami/postgis"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "last_affected": "3.7.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "High",
+    "cpes": [
+      "cpe:2.3:a:postgis:postgis:*:*:*:*:*:postgresql:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/postgis/postgis/blob/3.7.0/raster/rt_pg/rtpg_mapalgebra.c#L3829-L3870"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/postgis/postgis/commit/ab5b0255a487b5859db3ce94636f46446158b379"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144604"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/postgis-through-3.7.0-out-of-bounds-read-via-st-reclass-range-parsing"
+    }
+  ],
+  "published": "2026-12-11T14:55:47.741Z",
+  "modified": "2026-12-11T15:13:23.496Z"
+}
