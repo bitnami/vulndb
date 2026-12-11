@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-rabbitmq-2026-144240",
+  "summary": "RabbitMQ amqp10_client 4.3.0 before 4.3.7 SASL Credential Exposure in Crash Dumps",
+  "details": "The amqp10_client Erlang AMQP 1.0 client library 3.13.0 before 3.13.21, 4.1.0 before 4.1.17, 4.2.0 before 4.2.12, and 4.3.0 before 4.3.7 fails to redact SASL credentials because amqp10_client_connection:format_status/1 only matches {plain, User, Pwd}, not the stored {plaintext, Bin} or {encrypted, Bin} shape. Attackers with access to crash dumps or sys:get_status output can recover broker passwords when no obfuscation secret is configured, which is the library default.",
+  "aliases": [
+    "CVE-2026-144240"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "rabbitmq",
+        "purl": "pkg:bitnami/rabbitmq"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "3.13.0"
+            },
+            {
+              "fixed": "3.13.21"
+            },
+            {
+              "introduced": "4.1.0"
+            },
+            {
+              "fixed": "4.1.17"
+            },
+            {
+              "introduced": "4.2.0"
+            },
+            {
+              "fixed": "4.2.12"
+            },
+            {
+              "introduced": "4.3.0"
+            },
+            {
+              "fixed": "4.3.7"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:vmware:rabbitmq:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-mhh3-4wv2-rrj7"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144240"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/rabbitmq-amqp10-client-4.3.0-before-4.3.7-sasl-credential-exposure-in-crash-dumps"
+    }
+  ],
+  "published": "2026-12-11T18:02:35.231Z",
+  "modified": "2026-12-11T18:20:42.945Z"
+}
