@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-consul-2026-135251",
+  "summary": "Consul vulnerable to unauthorized modification of peer-imported catalog data",
+  "details": "HashiCorp Consul Community Edition and Consul Enterprise are vulnerable to an authorization bypass in the transaction API that may allow a local ACL token to modify or delete catalog objects imported from a peered cluster. This may disrupt service discovery and routing for imported services in the affected cluster. This vulnerability (CVE-2026-135251) is fixed in Consul Community Edition 2.1.1 and Consul Enterprise 2.1.1 and 1.21.20.",
+  "aliases": [
+    "CVE-2026-135251"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "consul",
+        "purl": "pkg:bitnami/consul"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "1.13.0"
+            },
+            {
+              "fixed": "2.1.1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:hashicorp:consul:*:*:*:*:*:*:*:*",
+      "cpe:2.3:a:hashicorp:consul:*:*:*:*:community:*:*:*",
+      "cpe:2.3:a:hashicorp:consul:*:*:*:*:enterprise:*:*:*",
+      "cpe:2.3:a:hashicorp:consul:*:*:*:*:-:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://discuss.hashicorp.com/t/hcsec-2026-63-consul-vulnerable-to-unauthorized-modification-of-peer-imported-catalog-data/78818"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135251"
+    }
+  ],
+  "published": "2026-12-11T20:40:26.676Z",
+  "modified": "2026-12-11T21:17:35.220Z"
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-parse-2026-140379",
+  "summary": "Parse Server before 9.12.0 Information Disclosure via Auth Data Login",
+  "details": "Parse Server before 9.12.0 returns the stored user object without applying the user's read access when a user creation request carrying an existing user's auth data logs that user in, exposing fields hidden by ACLs, class-level permissions, protected fields or auth adapters. An attacker holding a session token of a user with multi-factor authentication and a linked auth provider can obtain that user's MFA secret and recovery codes without an MFA token.",
+  "aliases": [
+    "CVE-2026-140379"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "parse",
+        "purl": "pkg:bitnami/parse"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "9.12.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:parseplatform:parse-server:*:*:*:*:*:node.js:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/parse-community/parse-server/security/advisories/GHSA-43rg-r2xr-q686"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140379"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/parse-server-before-9.12.0-alpha.3-information-disclosure-via-auth-data-login"
+    }
+  ],
+  "published": "2026-12-11T20:58:26.372Z",
+  "modified": "2026-12-11T21:17:35.220Z"
+}
