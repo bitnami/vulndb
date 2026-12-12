@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-nifi-2026-107165",
+  "summary": "Apache NiFi: Missing Authorization when Creating Parameter Contexts during Parameter Provider Application",
+  "details": "Apache NiFi 1.18.0 through 2.12.0 can create a Parameter Context while applying parameters from a Parameter Provider. On a standalone deployment, the framework creates the context before completing the authorization checks for the application request, bypassing the write permission check required by the Parameter Context creation API. An authenticated user who is not authorized to create Parameter Contexts could create one by submitting a synchronized parameter group for a context name that does not already exist. Clustered deployments are not subject to this vulnerability because creation is replicated through the Parameter Context API, which enforces the write permission check. Apache NiFi installations that do not implement different levels of authorization for creating Parameter Contexts are not subject to this vulnerability. Upgrading to Apache NiFi 2.13.0 is the recommended mitigation, which authorizes write access for Parameter Context creation.",
+  "aliases": [
+    "CVE-2026-107165"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "nifi",
+        "purl": "pkg:bitnami/nifi"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:P/AU:Y/R:U/V:C/RE:L/U:Green"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "1.18.0"
+            },
+            {
+              "fixed": "2.13.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:apache:nifi:*:*:*:*:*:maven:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "http://www.openwall.com/lists/oss-security/2026/12/01/19"
+    },
+    {
+      "type": "WEB",
+      "url": "https://lists.apache.org/thread.html/24yq7sp53dzjkv670wkzolky32bwh36n"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107165"
+    }
+  ],
+  "published": "2026-12-11T23:56:24.531Z",
+  "modified": "2026-12-12T00:19:02.553Z"
+}
