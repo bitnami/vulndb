@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-argo-cd-2026-145491",
+  "summary": "Argo CD through 3.6.4 clusterResourceBlacklist Bypass via generateName-only Delete Hooks",
+  "details": "Argo CD through 3.6.4 contains an authorization bypass vulnerability that allows repository contributors to evade name-scoped clusterResourceBlacklist entries by using generateName-only PreDelete/PostDelete hooks. Attackers can push hook manifests with an empty metadata.name that skip validateSyncPermissions glob matching, creating denied cluster-scoped resources when the Application is deleted.",
+  "aliases": [
+    "CVE-2026-145491"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "argo-cd",
+        "purl": "pkg:bitnami/argo-cd"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "last_affected": "3.6.4"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Low",
+    "cpes": [
+      "cpe:2.3:a:linuxfoundation:argo_continuous_delivery:*:*:*:*:*:kubernetes:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/argoproj/argo-cd/blob/v3.6.4/controller/hook.go#L170-L177"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/argoproj/argo-cd/blob/v3.6.4/pkg/apis/application/v1alpha1/app_project_types.go#L412-L417"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-fmxq-cgp8-87wp"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145491"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/argo-cd-through-3.6.4-clusterresourceblacklist-bypass-via-generatename-only-delete-hooks"
+    }
+  ],
+  "published": "2026-12-12T08:39:35.581Z",
+  "modified": "2026-12-12T09:17:05.578Z"
+}

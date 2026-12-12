@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-sqlite-2026-145576",
+  "summary": "SQLite 3.23.0 before 3.53.2 Heap Buffer Over-Read via zipfile Extension",
+  "details": "SQLite 3.23.0 before 3.53.2 contains a heap buffer over-read vulnerability in the zipfile extension that allows attackers to leak heap memory via embedded NUL bytes in ZIP entry filenames. Attackers can supply a crafted ZIP archive that, when modified and committed through the zipfile virtual table, causes zipfileSerializeCDS() to copy up to 64 KiB of adjacent heap memory into the rewritten archive.",
+  "aliases": [
+    "CVE-2026-145576"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "sqlite",
+        "purl": "pkg:bitnami/sqlite"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "3.23.0"
+            },
+            {
+              "fixed": "3.53.2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:sqlite:sqlite:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/Rat5ak/sqlite-zipfile-nul-infoleak"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/blob/version-3.53.1/ext/misc/zipfile.c#L1855"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/blob/version-3.53.1/ext/misc/zipfile.c#L893"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/commit/1cd9eb3811e48f7e01474608500b789e5b8bf6bc"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145576"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/bugs/info/2026-05-31T11:43:05Z"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/releaselog/3_53_2.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/src/info/c12ff342a90c61a0"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/src/info/f6108e2fbdddfa03"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/sqlite-3.23.0-before-3.53.2-heap-buffer-over-read-via-zipfile-extension"
+    }
+  ],
+  "published": "2026-12-12T09:02:18.258Z",
+  "modified": "2026-12-12T09:17:05.578Z"
+}
