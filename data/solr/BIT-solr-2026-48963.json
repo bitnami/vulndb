@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-solr-2026-48963",
+  "summary": "Apache Solr: Rule-Based Authorization 'READ' permission gives unexpected access",
+  "details": "Solr's RuleBasedAuthorizationPlugin associates the wrong permission with several endpoints in versions 6.0.0 through 9.10.1 (as well as 10.0.0). Because of this mis-association, in two specific cases \"read\"-permissioned users were able to access endpoints that performed write operations and should've been governed by other \"higher\" permissions.\n\nDeployments may be impacted by this vulnerability if and only if:\n\n\n  *  They use Solr's RuleBasedAuthorizationPlugin.\n  *  The configured permission list relies on the \"read\" predefined permission.\n  *  Roles exist with the \"read\" permission but without other higher permissions like \"update\" or \"collection-admin-edit\"\n\nAdministrators can resolve this issue by upgrading to a Solr version outside of the affected range.  Though it may not be feasible in many setups, mitigation is also possible without requiring an upgrade by reworking the permission-list to guard \"read\" access more selectively - giving it to a more selective fully-trusted set of users.",
+  "aliases": [
+    "CVE-2026-48963"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "solr",
+        "purl": "pkg:bitnami/solr"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "6.0.0"
+            },
+            {
+              "fixed": "9.11.0"
+            },
+            {
+              "introduced": "10.0.0"
+            },
+            {
+              "fixed": "10.1.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:apache:solr:*:*:*:*:*:maven:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "http://www.openwall.com/lists/oss-security/2026/12/04/12"
+    },
+    {
+      "type": "WEB",
+      "url": "https://lists.apache.org/thread/q899sfm3ox0komg8ksjzz71r6f8dmc49"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-48963"
+    }
+  ],
+  "published": "2026-12-12T11:55:15.728Z",
+  "modified": "2026-12-12T12:08:07.017Z"
+}
