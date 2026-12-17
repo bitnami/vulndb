@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-rabbitmq-2026-136252",
+  "summary": "RabbitMQ MQTT 5: Receive Maximum zero disables delivery credit",
+  "details": "RabbitMQ is a messaging and streaming broker. From 3.13.0 until 3.13.20, 4.0.25, 4.1.16, 4.2.10, and 4.3.5, RabbitMQ accepts an MQTT 5.0 Receive Maximum CONNECT property with value zero even though the protocol requires the server to reject that value. deps/rabbitmq_mqtt/src/rabbit_mqtt_packet.erl passes the value to deps/rabbitmq_mqtt/src/rabbit_mqtt_processor.erl, where it becomes simple_prefetch value zero, which classic queues interpret as unlimited prefetch rather than zero delivery credit. An authenticated subscriber with permission to consume a topic can advertise Receive Maximum zero, subscribe at QoS 1, and receive messages without sending PUBACK, causing the MQTT processor's packet identifiers and queue acknowledgement state to grow beyond the configured MQTT prefetch bound. Repeating this flow with sustained publishing can exhaust broker memory and cause a denial of service. The verified behavior affects classic subscription queues, while quorum queues can stop delivery for zero credit. This issue is fixed in 3.13.20, 4.0.25, 4.1.16, 4.2.10, and 4.3.5.",
+  "aliases": [
+    "CVE-2026-136252"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "rabbitmq",
+        "purl": "pkg:bitnami/rabbitmq"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "3.13.0"
+            },
+            {
+              "fixed": "3.13.20"
+            },
+            {
+              "introduced": "4.0.0"
+            },
+            {
+              "fixed": "4.0.25"
+            },
+            {
+              "introduced": "4.1.0"
+            },
+            {
+              "fixed": "4.1.16"
+            },
+            {
+              "introduced": "4.2.0"
+            },
+            {
+              "fixed": "4.2.10"
+            },
+            {
+              "introduced": "4.3.0"
+            },
+            {
+              "fixed": "4.3.5"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Low",
+    "cpes": [
+      "cpe:2.3:a:vmware:rabbitmq:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/rabbitmq/rabbitmq-server/commit/004c99e3278da35b3be46d33e3295a9df4b3594b"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/rabbitmq/rabbitmq-server/commit/87a0b20912f44159af19111d259bca0a5fc97308"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/rabbitmq/rabbitmq-server/pull/17057"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/rabbitmq/rabbitmq-server/releases/tag/v4.3.5"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-4826-gphh-vw3x"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136252"
+    }
+  ],
+  "published": "2026-12-17T17:53:56.320Z",
+  "modified": "2026-12-17T18:07:27.559Z"
+}
