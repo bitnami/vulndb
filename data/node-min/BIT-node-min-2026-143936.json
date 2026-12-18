@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-node-min-2026-143936",
+  "summary": "Node.js is vulnerable to HTTP/2 memory exhaustion via inbound DATA that bypasses maxSessionMemory",
+  "details": "An incomplete fix for CVE-2026-123868 in Node.js HTTP/2 session memory accounting lets a remote peer make a single session retain far more inbound data than maxSessionMemory allows. Http2Session::OnStreamAfterWrite restarts reading from the socket after any completed write, such as the acknowledgement of a PING frame, without checking the inbound data already queued against the maxSessionMemory budget, which undoes the backpressure added by the original fix. In addition, DATA chunks handed to a stream, or to the compatibility request, that is in reading mode but whose application does not consume them were not charged to the budget at all. A remote, unauthenticated client can send many small DATA frames on streams the application does not drain and force http2.createServer() and http2.createSecureServer() servers to buffer one Buffer view per frame until the process exhausts its memory. This vulnerability affects Node.js 26.x and 24.x.",
+  "aliases": [
+    "CVE-2026-143936"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "node-min",
+        "purl": "pkg:bitnami/node-min"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "24.0.0"
+            },
+            {
+              "fixed": "24.24.0"
+            },
+            {
+              "introduced": "25.0.0"
+            },
+            {
+              "fixed": "26.15.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:nodejs:node.js:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://cna.openjsf.org/security-advisories.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143936"
+    }
+  ],
+  "published": "2026-12-18T11:57:49.358Z",
+  "modified": "2026-12-18T12:17:05.612Z"
+}
