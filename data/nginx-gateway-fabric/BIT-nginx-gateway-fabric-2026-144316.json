@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-nginx-gateway-fabric-2026-144316",
+  "summary": "NGINX Gateway Fabric Vulnerability",
+  "details": "Description\nNGINX Gateway Fabric applies tenant-supplied deployment patches using the control plane's permissions without enforcing the Gateway namespace boundary. This vulnerability allows an authenticated attacker with permission to create Gateway and NginxProxy resources in their own namespace to create or modify workloads in arbitrary namespaces.\n\nImpact:\nAn authenticated attacker may run a workload under the control plane’s ServiceAccount. On a default installation, this may allow the attacker to read Secrets across the cluster and modify workloads, potentially disrupting services. The deployment workload created by the attacker may remain after the Gateway and NginxProxy configuration are deleted. This is a control plane issue.\n\n\n\nNote: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
+  "aliases": [
+    "CVE-2026-144316"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "nginx-gateway-fabric",
+        "purl": "pkg:bitnami/nginx-gateway-fabric"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "2.1.0"
+            },
+            {
+              "fixed": "2.9.2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "High",
+    "cpes": [
+      "cpe:2.3:a:f5:nginx_gateway_fabric:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://my.f5.com/manage/s/article/K000163961"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144316"
+    }
+  ],
+  "published": "2026-12-18T05:54:43.622Z",
+  "modified": "2026-12-18T06:17:35.888Z"
+}
