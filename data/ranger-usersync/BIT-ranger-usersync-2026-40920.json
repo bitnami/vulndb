@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-ranger-usersync-2026-40920",
+  "summary": "Apache Ranger: Privilege Escalation via URL Parameter",
+  "details": "Privilege Escalation via URL Parameter is reported in Apache Ranger versions <= 2.8.0.\n\nUsers are recommended to upgrade to version 2.9.0, which fixes this issue.",
+  "aliases": [
+    "CVE-2026-40920"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "ranger-usersync",
+        "purl": "pkg:bitnami/ranger-usersync"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.9.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Critical",
+    "cpes": [
+      "cpe:2.3:a:apache:ranger:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "http://www.openwall.com/lists/oss-security/2026/08/09/4"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://lists.apache.org/thread/zh92fob9gqp196rvz3x9t0d2fnq9g27d"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-40920"
+    }
+  ],
+  "published": "2026-12-18T20:54:18.427Z",
+  "modified": "2026-12-18T21:08:01.106Z"
+}
