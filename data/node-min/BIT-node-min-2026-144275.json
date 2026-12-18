@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-node-min-2026-144275",
+  "summary": "Node.js is vulnerable to proxy credential disclosure via unparsable proxy URLs in ERR_PROXY_INVALID_CONFIG messages",
+  "details": "An incomplete fix for CVE-2026-123871 in Node.js proxy support lets proxy credentials reach error messages when the proxy URL cannot be parsed. The fallback in redactProxyUrl() only removed credentials found between a literal // and an @ with no / in between, so an unencoded /, \\, ? or # or a line break in the credentials, an http:/ or http:\\\\ separator, or a missing scheme left the username and password, in full or in part, in ERR_PROXY_INVALID_CONFIG messages, and ProxyConfig.href was not always redacted in ERR_PROXY_TUNNEL messages. With NODE_USE_ENV_PROXY, a proxy URL that only the fetch dispatcher rejects also printed the raw value on stderr before user code runs. The proxy URL comes from the environment or the application, but these messages reach a much wider audience, such as stderr, container logs and log aggregation services. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+  "aliases": [
+    "CVE-2026-144275"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "node-min",
+        "purl": "pkg:bitnami/node-min"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "22.24.0"
+            },
+            {
+              "introduced": "23.0.0"
+            },
+            {
+              "fixed": "24.24.0"
+            },
+            {
+              "introduced": "25.0.0"
+            },
+            {
+              "fixed": "26.15.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:nodejs:node.js:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://cna.openjsf.org/security-advisories.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144275"
+    }
+  ],
+  "published": "2026-12-18T18:00:53.499Z",
+  "modified": "2026-12-18T18:21:11.241Z"
+}
