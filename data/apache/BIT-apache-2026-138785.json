@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-apache-2026-138785",
+  "summary": "Apache HTTP Server: mod_http2 race condition in allocator",
+  "details": "Race condition in the mod_http2 worker pool in Apache HTTP Server 2.4.55 through 2.4.71 allows a remote client to cause a denial of service (memory corruption and child process crash) via HTTP/2 request bursts timed to coincide with idle worker thread exit. GitHub releases of mod_http2 from v2.0.5 through v2.0.42 are affected.\n\n\nUsers are recommended to upgrade to version 2.4.72, which fixes this issue.",
+  "aliases": [
+    "CVE-2026-138785"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "apache",
+        "purl": "pkg:bitnami/apache"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "2.4.55"
+            },
+            {
+              "fixed": "2.4.72"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:apache:http_server:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138785"
+    }
+  ],
+  "published": "2026-12-19T17:42:11.913Z",
+  "modified": "2026-12-19T18:20:17.214Z"
+}
