@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-python-2026-147483",
+  "summary": "http.client accepts responses with conflicting Content-Lengths, enabling response splitting",
+  "details": "When http.client parsed a server response with multiple Content-Length headers, it arbitrarily chose one to accept. This could enable response splitting attacks if the client is behind a proxy or similarly deployed.",
+  "aliases": [
+    "CVE-2026-147483"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "python",
+        "purl": "pkg:bitnami/python"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:H/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "3.16.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:python:python:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "http://www.openwall.com/lists/oss-security/2026/12/11/36"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/python/cpython/commit/03cc8bb1ea4d62d069124cebba437e2c7145021c"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/python/cpython/commit/04a2d78c194449a288525b58f071756d183ac625"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/python/cpython/commit/095a8c223edea836e093e11c96bbc324a8e73ad8"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/python/cpython/issues/163335"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/python/cpython/pull/163346"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147483"
+    }
+  ],
+  "published": "2026-12-19T15:01:56.498Z",
+  "modified": "2026-12-19T15:18:16.989Z"
+}
