@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-node-min-2026-143938",
+  "summary": "Node.js is vulnerable to a per-host mTLS authorization bypass via an SNI context with an empty ca list falling back to the default CA",
+  "details": "An incomplete fix for CVE-2026-123867 in Node.js TLS lets a client authorized for the default hostname complete mutual TLS to a protected hostname that is configured to trust no client CA. The documentation states that a supplied ca option replaces the default CA list, so server.addContext(host, { ca: [] }) on an SNI context without a server certificate is meant to trust no client certificate at all. Because the list is empty, no CA certificate is added and the context is never marked as having its own trust store, so the handshake keeps the default context's client CA. A remote client holding a certificate signed by the default CA can select the protected hostname through SNI, is reported as authorized even with requestCert and rejectUnauthorized enabled, and can reach data meant for that host. Exploitation requires a server configured with an empty ca list on a certificate-less SNI context. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+  "aliases": [
+    "CVE-2026-143938"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "node-min",
+        "purl": "pkg:bitnami/node-min"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.0/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "22.24.0"
+            },
+            {
+              "introduced": "23.0.0"
+            },
+            {
+              "fixed": "24.24.0"
+            },
+            {
+              "introduced": "25.0.0"
+            },
+            {
+              "fixed": "26.15.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:nodejs:node.js:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://cna.openjsf.org/security-advisories.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143938"
+    }
+  ],
+  "published": "2026-12-20T08:59:00.176Z",
+  "modified": "2026-12-20T09:18:52.754Z"
+}

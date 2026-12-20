@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-ranger-tagsync-2022-45048",
+  "summary": "Apache Ranger: code execution vulnerability in policy expressions",
+  "details": "Authenticated users with appropriate privileges can create policies having expressions that can exploit code execution vulnerability. This issue affects Apache Ranger: 2.3.0. Users are recommended to update to version 2.4.0.",
+  "aliases": [
+    "CVE-2022-45048"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "ranger-tagsync",
+        "purl": "pkg:bitnami/ranger-tagsync"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "2.3.0"
+            },
+            {
+              "last_affected": "2.3.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "High",
+    "cpes": [
+      "cpe:2.3:a:apache:ranger:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "DISCUSSION",
+      "url": "https://lists.apache.org/thread/6rpzwy1smdhr60tsh1ydknn3kdm45bb6"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-45048"
+    }
+  ],
+  "published": "2026-12-20T09:01:11.262Z",
+  "modified": "2026-12-20T09:18:52.754Z"
+}
