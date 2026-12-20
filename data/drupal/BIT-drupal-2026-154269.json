@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-drupal-2026-154269",
+  "summary": "Drupal core - Critical - Information disclosure - SA-CORE-2026-020",
+  "details": "Incorrect Authorization vulnerability in Drupal Drupal core allows Forceful Browsing. This issue affects Drupal core versions: from 0.0.0 to 10.6.24, from 11.0.0 to 11.4.15, from 11.5.0 to 11.5.1, from 12.0.0 to 12.0.1.",
+  "aliases": [
+    "CVE-2026-154269"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "drupal",
+        "purl": "pkg:bitnami/drupal"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "10.6.24"
+            },
+            {
+              "introduced": "11.0.0"
+            },
+            {
+              "fixed": "11.4.15"
+            },
+            {
+              "introduced": "11.5.0"
+            },
+            {
+              "fixed": "11.5.1"
+            },
+            {
+              "introduced": "12.0.0"
+            },
+            {
+              "fixed": "12.0.1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:drupal:drupal:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154269"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-154269"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://www.drupal.org/sa-core-2026-020"
+    }
+  ],
+  "published": "2026-12-19T23:41:12.002Z",
+  "modified": "2026-12-20T00:14:59.519Z"
+}

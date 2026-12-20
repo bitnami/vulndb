@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-gitlab-2026-137740",
+  "summary": "Improper Neutralization of Input During Web Page Generation in GitLab",
+  "details": "GitLab has remediated an issue in GitLab CE/EE affecting all versions from 18.10 before 19.4.12, 19.5 before 19.5.10, and 19.6 before 19.6.3 that under certain conditions could have allowed an authenticated user to execute arbitrary JavaScript in another user's browser through the Kroki integration due to improper handling of diagram content.",
+  "aliases": [
+    "CVE-2026-137740"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "gitlab",
+        "purl": "pkg:bitnami/gitlab"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "18.10.0"
+            },
+            {
+              "fixed": "19.4.12"
+            },
+            {
+              "introduced": "19.5.0"
+            },
+            {
+              "fixed": "19.5.10"
+            },
+            {
+              "introduced": "19.6.0"
+            },
+            {
+              "fixed": "19.6.3"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:gitlab:gitlab:*:*:*:*:*:*:*:*",
+      "cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-3-released/"
+    },
+    {
+      "type": "WEB",
+      "url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/643215"
+    },
+    {
+      "type": "WEB",
+      "url": "https://hackerone.com/reports/3926217"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137740"
+    }
+  ],
+  "published": "2026-12-20T00:08:52.766Z",
+  "modified": "2026-12-20T00:14:59.519Z"
+}
