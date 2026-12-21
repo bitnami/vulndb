@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-hadoop-2021-33036",
+  "summary": "Apache Hadoop Privilege escalation vulnerability",
+  "details": "In Apache Hadoop 2.2.0 to 2.10.1, 3.0.0 to 3.1.4, 3.2.0 to 3.2.2, and 3.3.0 to 3.3.1, a user who can escalate to yarn user can possibly run arbitrary commands as root user. Users should upgrade to Apache Hadoop 2.10.2, 3.2.3, 3.3.2 or higher.",
+  "aliases": [
+    "CVE-2021-33036"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "hadoop",
+        "purl": "pkg:bitnami/hadoop"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "2.2.0"
+            },
+            {
+              "fixed": "2.10.2"
+            },
+            {
+              "introduced": "3.0.1"
+            },
+            {
+              "fixed": "3.2.3"
+            },
+            {
+              "introduced": "3.3.0"
+            },
+            {
+              "fixed": "3.3.2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "High",
+    "cpes": [
+      "cpe:2.3:a:apache:hadoop:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "http://www.openwall.com/lists/oss-security/2022/06/15/2"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://lists.apache.org/thread/ctr84rmo3xd2tzqcx2b277c8z692vhl5"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-33036"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://security.netapp.com/advisory/ntap-20220722-0003/"
+    }
+  ],
+  "published": "2026-12-21T06:33:41.071Z",
+  "modified": "2026-12-21T07:03:57.858Z"
+}
