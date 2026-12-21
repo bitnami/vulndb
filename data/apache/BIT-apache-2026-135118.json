@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-apache-2026-135118",
+  "summary": "Apache HTTP Server: mod_authnz_ldap incorrect authorization with \"AuthLDAPCompareDNOnServer  ON\" and \"Require ldap-dn\"",
+  "details": "Incorrect authorization vulnerability in Apache HTTP Server's mod_authnz_ldap with both of \"AuthLDAPCompareDNOnServer  ON\" and \"Require ldap-dn\" configured.\n\n\n\nThis issue affects Apache HTTP Server: from 2.4.0 through 2.4.71.",
+  "aliases": [
+    "CVE-2026-135118"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "apache",
+        "purl": "pkg:bitnami/apache"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "2.4.0"
+            },
+            {
+              "fixed": "2.4.72"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Low",
+    "cpes": [
+      "cpe:2.3:a:apache:http_server:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135118"
+    }
+  ],
+  "published": "2026-12-20T23:40:57.180Z",
+  "modified": "2026-12-21T00:18:05.057Z"
+}
