@@ -1,22 +1,22 @@
 {
   "schema_version": "1.6.2",
-  "id": "BIT-dotnet-sdk-2026-105016",
-  "summary": "Microsoft QUIC Remote Code Execution Vulnerability",
-  "details": "Heap-based buffer overflow in Microsoft QUIC allows an unauthorized attacker to execute code over a network.",
+  "id": "BIT-dotnet-2026-84008",
+  "summary": ".NET Denial of Service Vulnerability",
+  "details": "Inefficient algorithmic complexity in .NET allows an unauthorized attacker to deny service over a network.",
   "aliases": [
-    "CVE-2026-105016"
+    "CVE-2026-84008"
   ],
   "affected": [
     {
       "package": {
         "ecosystem": "Bitnami",
-        "name": "dotnet-sdk",
-        "purl": "pkg:bitnami/dotnet-sdk"
+        "name": "dotnet",
+        "purl": "pkg:bitnami/dotnet"
       },
       "severity": [
         {
           "type": "CVSS_V3",
-          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
         }
       ],
       "ranges": [
@@ -27,7 +27,7 @@
               "introduced": "8.0.0"
             },
             {
-              "fixed": "8.0.32"
+              "fixed": "8.0.2"
             },
             {
               "introduced": "9.0.0"
@@ -39,7 +39,7 @@
               "introduced": "10.0.0"
             },
             {
-              "fixed": "10.0.100"
+              "fixed": "10.0.13"
             }
           ]
         }
@@ -47,7 +47,7 @@
     }
   ],
   "database_specific": {
-    "severity": "Critical",
+    "severity": "High",
     "cpes": [
       "cpe:2.3:a:microsoft:.net:*:*:*:*:*:*:*:*"
     ]
@@ -55,13 +55,13 @@
   "references": [
     {
       "type": "ADVISORY",
-      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105016"
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84008"
     },
     {
       "type": "WEB",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105016"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-84008"
     }
   ],
-  "published": "2026-12-20T23:41:54.623Z",
-  "modified": "2026-12-21T00:18:05.057Z"
+  "published": "2026-12-21T06:34:26.991Z",
+  "modified": "2026-12-21T07:03:57.858Z"
 }
