@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-airflow-2026-146861",
+  "summary": "Apache Airflow: DagWarnings API leaks code from co-located Dags the user cannot read",
+  "details": "When several Dags are defined in one Dag file, the \"runtime varying value\" Dag warning quotes the source of every flagged call in that file and is stored on every Dag the file produces. GET /api/v2/dagWarnings returned that text to any user who could read one Dag in the file and read Dag warnings, disclosing code (such as commands, SQL, bucket or host names) of other Dags in the same file that the user had no permission to read. This requires a flagged DAG(...), operator or task-decorator call with a runtime-varying argument (for example datetime.now()) and the default [dag_processor] dag_version_inflation_check_level = warning. Users are advised to upgrade to Apache Airflow 3.4.1 or later.",
+  "aliases": [
+    "CVE-2026-146861"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "airflow",
+        "purl": "pkg:bitnami/airflow"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "3.2.0"
+            },
+            {
+              "fixed": "3.4.1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:apache:airflow:*:*:*:*:*:python:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "http://www.openwall.com/lists/oss-security/2026/12/14/10"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/airflow/pull/76457"
+    },
+    {
+      "type": "WEB",
+      "url": "https://lists.apache.org/thread/0znk83mb3gyz2pl2tw0cjwpqvl19snzs"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146861"
+    }
+  ],
+  "published": "2026-12-22T17:41:32.000Z",
+  "modified": "2026-12-22T18:12:26.828Z"
+}

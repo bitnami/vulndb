@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-airflow-2026-140277",
+  "summary": "Apache Airflow: HITL detail API returns task instances without Task Instance read",
+  "details": "In Apache Airflow, the Human-in-the-loop (HITL) detail API endpoints checked only the HITL detail permission and not Task Instance read, so an authenticated user allowed to read HITL details for a Dag could obtain details of task instances they were not permitted to read. This is an incomplete fix of CVE-2026-38743: users who applied the fix for CVE-2026-38743 should also apply this one. Users are advised to upgrade to Apache Airflow 3.4.1 or later.",
+  "aliases": [
+    "CVE-2026-140277"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "airflow",
+        "purl": "pkg:bitnami/airflow"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "3.1.0"
+            },
+            {
+              "fixed": "3.4.1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:apache:airflow:*:*:*:*:*:python:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/airflow/pull/77794"
+    },
+    {
+      "type": "WEB",
+      "url": "https://lists.apache.org/thread/mtwv8v8zdv7xzn27sp3jd4xwnc078mvh"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140277"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-38743"
+    }
+  ],
+  "published": "2026-12-22T17:41:26.612Z",
+  "modified": "2026-12-22T18:12:26.828Z"
+}
