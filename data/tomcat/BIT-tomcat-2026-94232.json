@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-tomcat-2026-94232",
+  "summary": "Apache Tomcat: Absolute domain name bypass of strict SNI validation",
+  "details": "Improper input validation vulnerability in Apache Tomcat due to incomplete fix for CVE-2026-65637.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.25 through 11.0.29, from 10.1.58 through 10.1.62, from 9.0.121 through 9.0.124.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.",
+  "aliases": [
+    "CVE-2026-94232"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "tomcat",
+        "purl": "pkg:bitnami/tomcat"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "9.0.121"
+            },
+            {
+              "fixed": "9.0.125"
+            },
+            {
+              "introduced": "10.1.58"
+            },
+            {
+              "fixed": "10.1.63"
+            },
+            {
+              "introduced": "11.0.25"
+            },
+            {
+              "fixed": "11.0.30"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Critical",
+    "cpes": [
+      "cpe:2.3:a:apache:tomcat:*:*:*:*:*:*:*:*",
+      "cpe:2.3:a:apache:tomcat:*:*:*:*:*:maven:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/1ac2f02d81da3acd81582e989c6d4b9c12228321"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/1f079fc00e7a78d23fbe3fb3d9bb739f9244d6e3"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/21afa47bbd7c61822e65927ba63198f64721ac2a"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/3c880131d13a4de17439f1da342a48772f5cd155"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/6e8753f128cd9c85cc6248b9e4c06bcda7653990"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/7bcb0557163ca23858b0190f27bb7a04443fd56f"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/7d2d15ff328bbd6cdc413086bbd038be4079fe9f"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/89f5f709e9ea16a6f65eb699eb78c8fd4420f347"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/9267c90687048c4b9839005aa55947fd0946ce55"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/932cbfd1def842090fccc44f727ec6631358029f"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/cb3f4d354c5d07d8d1c20d8e6c40d9bc7f02794f"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/d573a6ef140e3257ba2627c24c2745b3f8c9740e"
+    },
+    {
+      "type": "WEB",
+      "url": "https://lists.apache.org/thread.html/w09fr7bl10hbmd08x0vw5xhvcn3y5khg"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94232"
+    },
+    {
+      "type": "WEB",
+      "url": "https://tomcat.apache.org/security-10.html#Fixed_in_Apache_Tomcat_10.1.63"
+    },
+    {
+      "type": "WEB",
+      "url": "https://tomcat.apache.org/security-11.html#Fixed_in_Apache_Tomcat_11.0.30"
+    },
+    {
+      "type": "WEB",
+      "url": "https://tomcat.apache.org/security-9.html#Fixed_in_Apache_Tomcat_9.0.125"
+    }
+  ],
+  "published": "2026-12-22T11:59:42.284Z",
+  "modified": "2026-12-22T12:08:29.869Z"
+}

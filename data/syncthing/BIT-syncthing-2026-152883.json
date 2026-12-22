@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-syncthing-2026-152883",
+  "summary": "Syncthing strelaypoolsrv through 2.2.0 SSRF via statusAddr Parameter",
+  "details": "Syncthing relay pool server (strelaypoolsrv) through 2.2.0 contains a server-side request forgery vulnerability that allows unauthenticated attackers to make the pool send requests to internal hosts by registering a relay with a crafted statusAddr parameter. Attackers can redirect status polling to arbitrary internal hosts, ports, and paths, disclosing matching JSON response fields through the /endpoint/full API.",
+  "aliases": [
+    "CVE-2026-152883"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "syncthing",
+        "purl": "pkg:bitnami/syncthing"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:L/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "last_affected": "2.2.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:syncthing:syncthing:*:*:*:*:*:go:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/syncthing/syncthing/blob/v2.2.0/cmd/infra/strelaypoolsrv/main.go#L318-L333"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/syncthing/syncthing/blob/v2.2.0/cmd/infra/strelaypoolsrv/stats.go#L147-L176"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152883"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/syncthing-strelaypoolsrv-through-2.2.0-ssrf-via-statusaddr-parameter"
+    }
+  ],
+  "published": "2026-12-22T11:56:42.205Z",
+  "modified": "2026-12-22T12:08:29.869Z"
+}
