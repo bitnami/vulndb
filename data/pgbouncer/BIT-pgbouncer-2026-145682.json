@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-pgbouncer-2026-145682",
+  "summary": "PgBouncer client queries can run as auth_user",
+  "details": "When auth_query is used, PgBouncer before 1.26.2 resumes a client's login before unlinking it from the auth_user server connection that ran the query. A client that has already sent the rest of its login can finish logging in while still holding that connection, and its queries then run with the privileges of auth_user. This affects plain, trust, cert, and peer authentication.",
+  "aliases": [
+    "CVE-2026-145682"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "pgbouncer",
+        "purl": "pkg:bitnami/pgbouncer"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.26.2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "High",
+    "cpes": [
+      "cpe:2.3:a:pgbouncer:pgbouncer:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145682"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.pgbouncer.org/changelog.html#pgbouncer-126x"
+    }
+  ],
+  "published": "2026-12-23T08:53:30.662Z",
+  "modified": "2026-12-23T09:11:07.095Z"
+}
