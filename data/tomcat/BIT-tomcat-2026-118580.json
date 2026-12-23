@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-tomcat-2026-118580",
+  "summary": "Apache Tomcat: LockOutRealm bypass via leading and/or trailing space",
+  "details": "Improper neutralization of whitespace vulnerability in Apache Tomcat allowed the LockoutRealm to be bypassed.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0 through 11.0.29, from 10.1.0 through 10.1.62, from 9.0.0 through 9.0.124.\n\n\n\nThe following versions were EOL at the time the CVE was created but are known to be affected: from 8.5.0 through 8.5.100, from 7.0.0 through 7.0.109. Older unsupported versions may also be affected.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125 which fix the issue.\nNote: Tomcat 11.0.28 was not released",
+  "aliases": [
+    "CVE-2026-118580"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "tomcat",
+        "purl": "pkg:bitnami/tomcat"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "7.0.0"
+            },
+            {
+              "fixed": "9.0.45"
+            },
+            {
+              "introduced": "9.0.0"
+            },
+            {
+              "fixed": "9.0.125"
+            },
+            {
+              "introduced": "10.1.0"
+            },
+            {
+              "fixed": "10.1.63"
+            },
+            {
+              "introduced": "11.0.0"
+            },
+            {
+              "fixed": "11.0.30"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Critical",
+    "cpes": [
+      "cpe:2.3:a:apache:tomcat:*:*:*:*:*:maven:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "http://www.openwall.com/lists/oss-security/2026/12/15/29"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/183cacc2b241ac5a7942806fbc712f45781ad85a"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/21df409b660cffbe61d34f98098fa82dd56b5cc3"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/8c34bfb800b37fa240f7db7252d612a1ecbf7f4f"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/a1bc3677ca19fc603bebb9198a3e27c90b4be20c"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/e7fa79abe5284217c12454bcea683054c836e516"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/ecaf5bc81e55591971d43820f60a892e100086d0"
+    },
+    {
+      "type": "WEB",
+      "url": "https://lists.apache.org/thread.html/xbrmv3lpwjkc3tfyvr7b22zqztxnpfz6"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118580"
+    },
+    {
+      "type": "WEB",
+      "url": "https://tomcat.apache.org/security-10.html#Fixed_in_Apache_Tomcat_10.1.63"
+    },
+    {
+      "type": "WEB",
+      "url": "https://tomcat.apache.org/security-11.html#Fixed_in_Apache_Tomcat_11.0.30"
+    },
+    {
+      "type": "WEB",
+      "url": "https://tomcat.apache.org/security-9.html#Fixed_in_Apache_Tomcat_9.0.125"
+    }
+  ],
+  "published": "2026-12-23T13:30:02.563Z",
+  "modified": "2026-12-23T13:45:39.890Z"
+}

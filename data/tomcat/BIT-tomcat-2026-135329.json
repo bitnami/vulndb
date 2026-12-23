@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-tomcat-2026-135329",
+  "summary": "Apache Tomcat: AJP request smuggling",
+  "details": "Inconsistent interpretation of HTTP requests ('HTTP Request/Response smuggling') vulnerability in Apache Tomcat's AJP connector.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0 through 11.2.29, from 10.1.0 through 10.1.62, from 9.0.0 through 9.0.124.\n\n\n\nThe following versions were EOL at the time the CVE was created but are known to be affected: from 8.5.0 through 8.5.100, from 7.0.55 through 7.0.109. Older unsupported versions may also be affected.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.",
+  "aliases": [
+    "CVE-2026-135329"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "tomcat",
+        "purl": "pkg:bitnami/tomcat"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "9.0.0"
+            },
+            {
+              "fixed": "9.0.125"
+            },
+            {
+              "introduced": "10.1.0"
+            },
+            {
+              "fixed": "10.1.63"
+            },
+            {
+              "introduced": "11.0.0"
+            },
+            {
+              "fixed": "11.0.30"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Critical",
+    "cpes": [
+      "cpe:2.3:a:apache:tomcat:*:*:*:*:*:maven:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "http://www.openwall.com/lists/oss-security/2026/12/15/34"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/266804f3ac3fe9a852d21d234619070fff140290"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/32af9c0bd0c225ccafd95a92a573bfdc6ff7a9ca"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/fc79d0eddde1269c6a6e8fc71fdd885c851f9d61"
+    },
+    {
+      "type": "WEB",
+      "url": "https://lists.apache.org/thread.html/hlkg9dzkl2vj8tjlcm7c61bykpfk77r2"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135329"
+    },
+    {
+      "type": "WEB",
+      "url": "https://tomcat.apache.org/security-10.html#Fixed_in_Apache_Tomcat_10.1.63"
+    },
+    {
+      "type": "WEB",
+      "url": "https://tomcat.apache.org/security-11.html#Fixed_in_Apache_Tomcat_11.0.30"
+    },
+    {
+      "type": "WEB",
+      "url": "https://tomcat.apache.org/security-9.html#Fixed_in_Apache_Tomcat_9.0.125"
+    }
+  ],
+  "published": "2026-12-23T13:30:09.794Z",
+  "modified": "2026-12-23T13:45:39.890Z"
+}

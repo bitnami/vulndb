@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-tomcat-2026-132614",
+  "summary": "Apache Tomcat: HTTP/2 sendfile write timeout leaves the connection open",
+  "details": "Missing release of resource after effective lifetime vulnerability in Apache Tomcat enables DoS via connection exhaustion when HTTP/2 sendfile is used.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0 through 11.0.29, from 10.1.0 through 10.1.62, from 9.0.19 through 9.0.124. \n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.",
+  "aliases": [
+    "CVE-2026-132614"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "tomcat",
+        "purl": "pkg:bitnami/tomcat"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "9.0.19"
+            },
+            {
+              "fixed": "9.0.125"
+            },
+            {
+              "introduced": "10.1.0"
+            },
+            {
+              "fixed": "10.1.63"
+            },
+            {
+              "introduced": "11.0.0"
+            },
+            {
+              "fixed": "11.0.30"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "High",
+    "cpes": [
+      "cpe:2.3:a:apache:tomcat:*:*:*:*:*:*:*:*",
+      "cpe:2.3:a:apache:tomcat:*:*:*:*:*:maven:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "http://www.openwall.com/lists/oss-security/2026/12/15/30"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/192a04866fbbfbbf6819d866eafac4882cee1cf8"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/9706ccc14467a8126106698e14a113a88379d525"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/ddbe5dc1a875221f11d5f8cadb8660e1ae8c960c"
+    },
+    {
+      "type": "WEB",
+      "url": "https://lists.apache.org/thread.html/fxp0qgv78d2ww3xj7l9ynjjycycx7s0y"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132614"
+    },
+    {
+      "type": "WEB",
+      "url": "https://tomcat.apache.org/security-10.html#Fixed_in_Apache_Tomcat_10.1.63"
+    },
+    {
+      "type": "WEB",
+      "url": "https://tomcat.apache.org/security-11.html#Fixed_in_Apache_Tomcat_11.0.30"
+    },
+    {
+      "type": "WEB",
+      "url": "https://tomcat.apache.org/security-9.html#Fixed_in_Apache_Tomcat_9.0.125"
+    }
+  ],
+  "published": "2026-12-23T13:30:04.450Z",
+  "modified": "2026-12-23T13:45:39.890Z"
+}

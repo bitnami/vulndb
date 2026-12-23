@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-tomcat-2026-135902",
+  "summary": "Apache Tomcat: Remote*Valve invalidAuthenticationWhenDeny no longer triggers authentication",
+  "details": "Incorrect implementation of authentication algorithm vulnerability in Apache Tomcat allowed authentication bypass when invalidAuthenticationWhenDeny was configured on a request filter valve.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0 through 11.0.29, from 10.1.0 through 10.1.62, from 9.0.0 through 9.0.124.\n\n\n\nThe following versions were EOL at the time the CVE was created but are \nknown to be affected:\nfrom 8.5.71 through 8.5.100.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.",
+  "aliases": [
+    "CVE-2026-135902"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "tomcat",
+        "purl": "pkg:bitnami/tomcat"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "8.5.71"
+            },
+            {
+              "fixed": "9.0.45"
+            },
+            {
+              "introduced": "9.0.0"
+            },
+            {
+              "fixed": "9.0.125"
+            },
+            {
+              "introduced": "10.1.0"
+            },
+            {
+              "fixed": "10.1.63"
+            },
+            {
+              "introduced": "11.0.0"
+            },
+            {
+              "fixed": "11.0.30"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Critical",
+    "cpes": [
+      "cpe:2.3:a:apache:tomcat:*:*:*:*:*:maven:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "http://www.openwall.com/lists/oss-security/2026/12/15/35"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/1e2d8f6d48cb4b195d35a891b1ff195321faf8b4"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/2cc7351c64b0ba433386bc827462ed514d1aff77"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/761c7e2c8031ffa95fcea08ae70e093241391a17"
+    },
+    {
+      "type": "WEB",
+      "url": "https://lists.apache.org/thread.html/towho7hhzlo7r3k758jt3cdvwm1h4r7p"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135902"
+    },
+    {
+      "type": "WEB",
+      "url": "https://tomcat.apache.org/security-10.html#Fixed_in_Apache_Tomcat_10.1.63"
+    },
+    {
+      "type": "WEB",
+      "url": "https://tomcat.apache.org/security-11.html#Fixed_in_Apache_Tomcat_11.0.30"
+    },
+    {
+      "type": "WEB",
+      "url": "https://tomcat.apache.org/security-9.html#Fixed_in_Apache_Tomcat_9.0.125"
+    }
+  ],
+  "published": "2026-12-23T13:30:10.862Z",
+  "modified": "2026-12-23T13:45:39.890Z"
+}

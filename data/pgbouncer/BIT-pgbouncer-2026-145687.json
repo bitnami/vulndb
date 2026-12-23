@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-pgbouncer-2026-145687",
+  "summary": "PgBouncer use-after-free when logging too-long user name",
+  "details": "With log_connections enabled (the default), an unauthenticated remote attacker can make PgBouncer 1.23.0 through 1.26.1 read freed memory, and possibly crash, by sending a large StartupMessage with a too-long user name.",
+  "aliases": [
+    "CVE-2026-145687"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "pgbouncer",
+        "purl": "pkg:bitnami/pgbouncer"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "1.23.0"
+            },
+            {
+              "fixed": "1.26.2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:pgbouncer:pgbouncer:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145687"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.pgbouncer.org/changelog.html#pgbouncer-126x"
+    }
+  ],
+  "published": "2026-12-23T13:25:36.325Z",
+  "modified": "2026-12-23T13:45:39.890Z"
+}
