@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-pgbouncer-2026-145681",
+  "summary": "PgBouncer double free on out-of-memory while handling Parse message",
+  "details": "In PgBouncer 1.21.0 through 1.26.1, with prepared statement support enabled, an out-of-memory error while handling a Parse message can cause prepared statement data to be freed twice, and a server connection whose prepared statement state no longer matches to be returned to the pool.",
+  "aliases": [
+    "CVE-2026-145681"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "pgbouncer",
+        "purl": "pkg:bitnami/pgbouncer"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "1.21.0"
+            },
+            {
+              "fixed": "1.26.2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "High",
+    "cpes": [
+      "cpe:2.3:a:pgbouncer:pgbouncer:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145681"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.pgbouncer.org/changelog.html#pgbouncer-126x"
+    }
+  ],
+  "published": "2026-12-23T13:25:30.772Z",
+  "modified": "2026-12-23T13:45:39.890Z"
+}

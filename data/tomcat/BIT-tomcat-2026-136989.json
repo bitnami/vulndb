@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-tomcat-2026-136989",
+  "summary": "Apache Tomcat: HTTP/2 stream close during async processing can lead to request/response mix-up",
+  "details": "Incorrect object recycling and re-use vulnerability in Apache Tomcat when an HTTP/2 stream is closed during async processing can lead to request/response mix-up.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0 through 11.0.29, from 10.1.27 through 10.1.62, from 9.0.92 through 9.0.124.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63, 9.0.125, which fix the issue.",
+  "aliases": [
+    "CVE-2026-136989"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "tomcat",
+        "purl": "pkg:bitnami/tomcat"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "9.0.92"
+            },
+            {
+              "fixed": "9.0.125"
+            },
+            {
+              "introduced": "10.1.27"
+            },
+            {
+              "fixed": "10.1.63"
+            },
+            {
+              "introduced": "11.0.0"
+            },
+            {
+              "fixed": "11.0.30"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Critical",
+    "cpes": [
+      "cpe:2.3:a:apache:tomcat:*:*:*:*:*:maven:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "http://www.openwall.com/lists/oss-security/2026/12/15/39"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/8fb51e1842ba4ffd384d2403513cec721b8172b6"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/981efdbbe8cde8c380e6555fadafdccc05b7d80e"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/a4b385b3e4f81b71d85e2f65f5a0a21e81348879"
+    },
+    {
+      "type": "WEB",
+      "url": "https://lists.apache.org/thread.html/gwthv2l8fj3k6d47nxyyqvpsscstxhch"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136989"
+    },
+    {
+      "type": "WEB",
+      "url": "https://tomcat.apache.org/security-10.html#Fixed_in_Apache_Tomcat_10.1.63"
+    },
+    {
+      "type": "WEB",
+      "url": "https://tomcat.apache.org/security-11.html#Fixed_in_Apache_Tomcat_11.0.30"
+    },
+    {
+      "type": "WEB",
+      "url": "https://tomcat.apache.org/security-9.html#Fixed_in_Apache_Tomcat_9.0.125"
+    }
+  ],
+  "published": "2026-12-23T13:30:15.045Z",
+  "modified": "2026-12-23T13:45:39.890Z"
+}

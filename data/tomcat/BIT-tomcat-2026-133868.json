@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-tomcat-2026-133868",
+  "summary": "Apache Tomcat: HTTP/2 stream error during async processing leaks the StreamProcessor leading to DoS",
+  "details": "Missing release of memory after effective lifetime vulnerability in Apache Tomcat.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0 through 11.0.29, from 10.1.30 through 10.1.62, 9.0.95 through 9.0.124.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125 which fix the issue.",
+  "aliases": [
+    "CVE-2026-133868"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "tomcat",
+        "purl": "pkg:bitnami/tomcat"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "9.0.95"
+            },
+            {
+              "fixed": "9.0.125"
+            },
+            {
+              "introduced": "10.1.30"
+            },
+            {
+              "fixed": "10.1.63"
+            },
+            {
+              "introduced": "11.0.0"
+            },
+            {
+              "fixed": "11.0.30"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "High",
+    "cpes": [
+      "cpe:2.3:a:apache:tomcat:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "http://www.openwall.com/lists/oss-security/2026/12/15/31"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/1d680ff24d4710842eee6ea8dd45e1f74fd63e2f"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/82845b72502beafb0b6e8cc488f1eb66cb039155"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/tomcat/commit/cc7bd4b37f6b2213b72dc58b8517da8b8e9ca7f7"
+    },
+    {
+      "type": "WEB",
+      "url": "https://lists.apache.org/thread.html/ds5j824dswo71f7cqcwjy9ydrtd4hc02"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133868"
+    },
+    {
+      "type": "WEB",
+      "url": "https://tomcat.apache.org/security-10.html#Fixed_in_Apache_Tomcat_10.1.63"
+    },
+    {
+      "type": "WEB",
+      "url": "https://tomcat.apache.org/security-11.html#Fixed_in_Apache_Tomcat_11.0.30"
+    },
+    {
+      "type": "WEB",
+      "url": "https://tomcat.apache.org/security-9.html#Fixed_in_Apache_Tomcat_9.0.125"
+    }
+  ],
+  "published": "2026-12-23T13:30:06.559Z",
+  "modified": "2026-12-23T13:45:39.890Z"
+}
