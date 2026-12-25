@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-sqlite-2026-156335",
+  "summary": "SQLite before 3.55.0 Heap Buffer Over-Read in sqlite3Insert()",
+  "details": "SQLite before 3.55.0 built with SQLITE_ENABLE_HIDDEN_COLUMNS contains a heap buffer over-read in sqlite3Insert() caused by miscalculating the INTEGER PRIMARY KEY position. Attackers able to execute SQL can create tables with hidden columns preceding an INTEGER PRIMARY KEY and insert without a column list to read heap memory, corrupt rowids, or crash applications.",
+  "aliases": [
+    "CVE-2026-156335"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "sqlite",
+        "purl": "pkg:bitnami/sqlite"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "3.55.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:sqlite:sqlite:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/blob/version-3.54.1/src/insert.c#L1215-L1230"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/commit/c490851f1c38d0366870d0e1befbdf1028219f8b"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156335"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/bugs/forumpost/8c41d47ab9"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/releaselog/3_55_0.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/src/info/0f62467761be5d8d"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/sqlite-before-3.55.0-heap-buffer-over-read-in-sqlite3insert"
+    }
+  ],
+  "published": "2026-12-25T15:04:58.370Z",
+  "modified": "2026-12-25T15:20:02.669Z"
+}
