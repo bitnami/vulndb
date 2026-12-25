@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-php-min-2026-151055",
+  "summary": "SOAP WSDL schema attribute that refers to itself can crash PHP",
+  "details": "SOAP WSDL schema attribute that refers to itself can crash PHP.\n\nThe SOAP extension accepts a top-level xsd:attribute declaration with a ref instead of a name in the schema of a WSDL document and stores it under the name it refers to. Resolving the reference then finds the declaration itself and recurses until the native stack is exhausted and the PHP process is terminated. An attacker who controls a WSDL that an application loads with SoapClient or SoapServer, for example through a malicious SOAP service, a WSDL fetched over plain HTTP or a WSDL location supplied by users, can crash the process handling the request. On thread-based deployments other requests in the same process fail as well.\n\nThis issue affects PHP versions before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29, 8.5.* before 8.5.14 and 8.6.* before 8.6.1.",
+  "aliases": [
+    "CVE-2026-151055"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "php-min",
+        "purl": "pkg:bitnami/php-min"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "8.2.37"
+            },
+            {
+              "introduced": "8.3.0"
+            },
+            {
+              "fixed": "8.3.38"
+            },
+            {
+              "introduced": "8.4.0"
+            },
+            {
+              "fixed": "8.4.29"
+            },
+            {
+              "introduced": "8.5.0"
+            },
+            {
+              "fixed": "8.5.14"
+            },
+            {
+              "introduced": "8.6.0"
+            },
+            {
+              "fixed": "8.6.1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:php:php:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-m3cq-rxj5-32q9"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151055"
+    }
+  ],
+  "published": "2026-12-25T00:00:12.044Z",
+  "modified": "2026-12-25T00:17:43.838Z"
+}
