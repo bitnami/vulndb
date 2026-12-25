@@ -2,7 +2,7 @@
   "schema_version": "1.6.2",
   "id": "BIT-mongoose-2026-142597",
   "summary": "Mongoose: sanitizeProjection does not strip projection expressions, allowing field values to be read under other keys",
-  "details": "Mongoose is a MongoDB object modeling tool designed to work in an asynchronous environment. Prior to 6.13.14, 7.8.14, 8.24.10, and 9.12.2, applications that pass user-controlled projections to select(), find(filter, projection), or query projection options can expose fields when sanitizeProjection converts only strings and passes object or array expressions through to MongoDB. Expressions can copy protected field values under another key, including through nested objects and $slice, or reveal index and sort keys through $meta. A $function expression can execute server-side JavaScript and consume CPU when MongoDB permits it. Separately, an $elemMatch projection cast error can cause the entire projection to be dropped, returning fields excluded by select: false even when sanitizeProjection is not enabled. The vulnerability is fixed in versions 6.13.14, 7.8.14, 8.24.10, and 9.12.2.",
+  "details": "Mongoose is a MongoDB object modeling tool designed to work in an asynchronous environment. Prior to 6.13.13, 7.8.14, 8.24.10, and 9.12.2, applications that pass user-controlled projections to select(), find(filter, projection), or query projection options can expose fields when sanitizeProjection converts only strings and passes object or array expressions through to MongoDB. Expressions can copy protected field values under another key, including through nested objects and $slice, or reveal index and sort keys through $meta. A $function expression can execute server-side JavaScript and consume CPU when MongoDB permits it. Separately, an $elemMatch projection cast error can cause the entire projection to be dropped, returning fields excluded by select: false even when sanitizeProjection is not enabled. The vulnerability is fixed in versions 6.13.13, 7.8.14, 8.24.10, and 9.12.2.",
   "aliases": [
     "CVE-2026-142597"
   ],
@@ -85,5 +85,5 @@
     }
   ],
   "published": "2026-12-21T06:37:58.378Z",
-  "modified": "2026-12-21T07:03:57.858Z"
+  "modified": "2026-12-25T12:06:12.451Z"
 }
