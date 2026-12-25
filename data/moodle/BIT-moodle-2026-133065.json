@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-moodle-2026-133065",
+  "summary": "Moodle: missing access checks in quiz question bank fragment callback",
+  "details": "A flaw was found in Moodle. Due to insufficient permission checks and input validation in the quiz question bank callback, an authenticated user can access and view questions from question banks they do not have permission to access. Furthermore, this issue allows users to trigger arbitrary class instantiation (creating unintended application objects), potentially leading to further unauthorized actions.",
+  "aliases": [
+    "CVE-2026-133065"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "moodle",
+        "purl": "pkg:bitnami/moodle"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "4.5.16"
+            },
+            {
+              "introduced": "5.0.0"
+            },
+            {
+              "fixed": "5.1.9"
+            },
+            {
+              "introduced": "5.2.0"
+            },
+            {
+              "fixed": "5.2.5"
+            },
+            {
+              "introduced": "5.3.0"
+            },
+            {
+              "fixed": "5.3.1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:moodle:moodle:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-133065"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2576523"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/moodle/moodle/commit/d87c0c0c9a484c74cafd1e0616d464cd1818efdf"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133065"
+    }
+  ],
+  "published": "2026-12-25T08:58:56.257Z",
+  "modified": "2026-12-25T09:18:20.992Z"
+}

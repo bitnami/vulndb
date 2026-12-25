@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-jupyterlab-2026-156106",
+  "summary": "JupyterLab before 4.6.7 XSS via Show All Kernel Activity Console Option",
+  "details": "JupyterLab before 4.6.7 and Notebook 7 before 7.6.6 let users turn on a console's \"Show All Kernel Activity\" option without warning that output from code other kernel clients run is rendered as trusted. A user who can run code on the shared kernel can emit HTML containing a script that runs in the victim's page and uses the Jupyter server REST API with the victim's rights to read and change files.",
+  "aliases": [
+    "CVE-2026-156106"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "jupyterlab",
+        "purl": "pkg:bitnami/jupyterlab"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "4.6.7"
+            },
+            {
+              "introduced": "7.0.0"
+            },
+            {
+              "fixed": "7.6.6"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:jupyter:jupyterlab:*:*:*:*:*:python:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/jupyterlab/jupyterlab/commit/285087bb6852b06c0ce087e6d1a49e8a805aacaa"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/jupyterlab/jupyterlab/commit/d2cf8dd753af4521a863c3725d0a95b7e520e358"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/jupyterlab/jupyterlab/security/advisories/GHSA-q69v-j5mh-8mqg"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156106"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/jupyterlab-before-4.6.7-xss-via-show-all-kernel-activity-console-option"
+    }
+  ],
+  "published": "2026-12-25T08:47:45.100Z",
+  "modified": "2026-12-25T09:18:20.992Z"
+}
