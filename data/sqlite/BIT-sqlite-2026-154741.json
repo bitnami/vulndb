@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-sqlite-2026-154741",
+  "summary": "SQLite through 3.55.0 Use-After-Free via FTS5 highlight() Forged Cursor ID",
+  "details": "SQLite through 3.55.0 built with FTS5 contains a use-after-free vulnerability in fts5ApiCallback() that resolves auxiliary function cursors by forgeable integer IDs. Attackers can supply a crafted database whose external-content view calls highlight() with the active cursor ID, freeing the delimiter string to leak heap bytes or crash.",
+  "aliases": [
+    "CVE-2026-154741"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "sqlite",
+        "purl": "pkg:bitnami/sqlite"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "last_affected": "3.55.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:sqlite:sqlite:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/blob/version-3.55.0/ext/fts5/fts5_main.c#L2983-L3006"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/blob/version-3.55.0/ext/fts5/fts5_main.c#L3120-L3126"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/commit/028c36f0c9d947aae67fe00aa37b7464c6596d7a"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154741"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/bugs/forumpost/84df900bc8"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/src/info/e9fd3210bc"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/sqlite-through-3.55.0-use-after-free-via-fts5-highlight-forged-cursor-id"
+    }
+  ],
+  "published": "2026-12-25T06:03:07.235Z",
+  "modified": "2026-12-25T06:18:04.467Z"
+}
