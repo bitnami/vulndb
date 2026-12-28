@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-parse-2026-156060",
+  "summary": "Parse Server before 9.12.0 Denial of Service via Many Subqueries",
+  "details": "Parse Server before 9.12.0 contains a denial of service vulnerability that allows unauthenticated clients to exhaust CPU by sending queries with many same-level subqueries. Attackers can send requests of a few hundred kilobytes via the REST or GraphQL API to cause quadratic processing that bypasses requestComplexity limits and delays other requests.",
+  "aliases": [
+    "CVE-2026-156060"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "parse",
+        "purl": "pkg:bitnami/parse"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "9.12.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:parseplatform:parse-server:*:*:*:*:*:node.js:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/parse-community/parse-server/security/advisories/GHSA-963q-5h7v-p8w8"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156060"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/parse-server-before-9.12.0-alpha.9-denial-of-service-via-many-subqueries"
+    }
+  ],
+  "published": "2026-12-28T14:58:53.437Z",
+  "modified": "2026-12-28T15:19:43.311Z"
+}

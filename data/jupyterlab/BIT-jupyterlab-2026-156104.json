@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-jupyterlab-2026-156104",
+  "summary": "JupyterLab before 4.6.7 Path Traversal XSS via Contents Requests",
+  "details": "JupyterLab from 0.19.0 before 4.6.7 and Jupyter Notebook from 7.0.0 before 7.6.6 contain a path traversal vulnerability in contents requests that lets a document path escape the contents API into the raw file handler, bypassing notebook trust. Attackers who plant a crafted notebook under the server root and lure a logged-in user to a link naming it can run scripts that read and write files and start kernels and terminals as the user.",
+  "aliases": [
+    "CVE-2026-156104"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "jupyterlab",
+        "purl": "pkg:bitnami/jupyterlab"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0.19.0"
+            },
+            {
+              "fixed": "4.6.7"
+            },
+            {
+              "introduced": "7.0.0"
+            },
+            {
+              "fixed": "7.6.6"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "High",
+    "cpes": [
+      "cpe:2.3:a:jupyter:jupyterlab:*:*:*:*:*:python:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/jupyterlab/jupyterlab/commit/5103c0783fe7daac39ed509b9c053b88e02b891c"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/jupyterlab/jupyterlab/commit/925d134c259d076dd73d4c28adc42b41cb816fc8"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/jupyterlab/jupyterlab/security/advisories/GHSA-qm7h-2957-7cc3"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156104"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/jupyterlab-before-4.6.7-path-traversal-xss-via-contents-requests"
+    }
+  ],
+  "published": "2026-12-28T14:47:10.134Z",
+  "modified": "2026-12-28T15:19:43.311Z"
+}

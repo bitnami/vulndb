@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-jupyterlab-2026-156095",
+  "summary": "JupyterLab 0.35.0 before 4.6.7 ReDoS via HTML Sanitizer CSS Style Validation",
+  "details": "JupyterLab from 0.35.0 before 4.6.7 contains a regular expression denial of service vulnerability in its HTML sanitizer that allows file authors to freeze the page through crafted CSS style values. Attackers can place repeated words in properties like font-family within Markdown cells to block the browser main thread, refreezing on each workspace reload.",
+  "aliases": [
+    "CVE-2026-156095"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "jupyterlab",
+        "purl": "pkg:bitnami/jupyterlab"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0.35.0"
+            },
+            {
+              "fixed": "4.6.7"
+            },
+            {
+              "introduced": "7.0.0"
+            },
+            {
+              "fixed": "7.6.6"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:jupyter:jupyterlab:*:*:*:*:*:python:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/jupyterlab/jupyterlab/commit/a8a0c40798d25f7aeb1c5e48651f3f9535a7c47a"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/jupyterlab/jupyterlab/commit/ca437371a0614bd2ee9b541a4f46b2e9dc2e4c9e"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/jupyterlab/jupyterlab/security/advisories/GHSA-629w-8cx8-mwcf"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156095"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/jupyterlab-0.35.0-before-4.6.7-redos-via-html-sanitizer-css-style-validation"
+    }
+  ],
+  "published": "2026-12-28T14:46:59.140Z",
+  "modified": "2026-12-28T15:19:43.311Z"
+}

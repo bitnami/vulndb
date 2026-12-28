@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-jupyterlab-2026-156101",
+  "summary": "JupyterLab 4.5.7 before 4.6.7 Command Link Prompt Bypass in Notebooks",
+  "details": "JupyterLab 4.5.7 before 4.6.7 and 4.7.0 before 4.7.0, as bundled in Notebook 7, skips the \"Run Command?\" prompt for Markdown-cell command links once all code cells are trusted, a state that saving, clearing outputs, or adding a cell reaches without the user granting trust. Attackers can share notebooks whose disguised button runs arbitrary commands, such as executing cells in the user's kernel, on one click.",
+  "aliases": [
+    "CVE-2026-156101"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "jupyterlab",
+        "purl": "pkg:bitnami/jupyterlab"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "4.5.7"
+            },
+            {
+              "fixed": "4.6.7"
+            },
+            {
+              "introduced": "7.5.6"
+            },
+            {
+              "fixed": "7.6.6"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "High",
+    "cpes": [
+      "cpe:2.3:a:jupyter:jupyterlab:*:*:*:*:*:python:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/jupyterlab/jupyterlab/commit/23f12acededb5b2281bb564090b655bcac96d173"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/jupyterlab/jupyterlab/commit/e5b0f15c3fb05303673b80936d2ccfc2cd8c58a8"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/jupyterlab/jupyterlab/security/advisories/GHSA-5ww6-jv8j-qg83"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156101"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/jupyterlab-4.5.7-before-4.6.7-command-link-prompt-bypass-in-notebooks"
+    }
+  ],
+  "published": "2026-12-28T14:47:06.533Z",
+  "modified": "2026-12-28T15:19:43.311Z"
+}
