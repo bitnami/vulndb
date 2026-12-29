@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-redis-2026-156562",
+  "summary": "Redis 8.0.0 through 8.12.2 Use-After-Free via Vector Set RESTORE",
+  "details": "Redis 8.0.0 through 8.12.2 contains a use-after-free vulnerability in Vector Sets RDB deserialization that accepts duplicate HNSW node IDs in serialized payloads. Authenticated attackers can RESTORE a crafted payload, remove a node with VREM, then dereference the stale link with VLINKS to crash the server.",
+  "aliases": [
+    "CVE-2026-156562"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "redis",
+        "purl": "pkg:bitnami/redis"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "8.0.0"
+            },
+            {
+              "last_affected": "8.12.2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "High",
+    "cpes": [
+      "cpe:2.3:a:redis:redis:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/redis/redis/blob/8.12.2/modules/vector-sets/hnsw.c#L2593-L2625"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/redis/redis/blob/8.12.2/modules/vector-sets/hnsw.c#L2771-L2783"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/redis/redis/blob/8.12.2/modules/vector-sets/vset.c#L2145-L2162"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/redis/redis/issues/15385"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156562"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/redis-8.0.0-through-8.12.2-use-after-free-via-vector-set-restore"
+    }
+  ],
+  "published": "2026-12-29T09:04:21.619Z",
+  "modified": "2026-12-29T09:21:01.485Z"
+}
