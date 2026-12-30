@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-kibana-2026-156814",
+  "summary": "Kibana Fleet Package Policy Validation Bypass",
+  "details": "An issue was discovered in Kibana where a product API endpoint does not consistently apply validation rules when updating Fleet package policies. An attacker with Fleet management permissions can bypass intended restrictions by supplying a specially crafted payload to this API endpoint. Consequently, the attacker could escalate privileges and obtain read and limited write access to certain internal product indices.",
+  "aliases": [
+    "CVE-2026-156814"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "kibana",
+        "purl": "pkg:bitnami/kibana"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "8.18.0"
+            },
+            {
+              "fixed": "8.19.27"
+            },
+            {
+              "introduced": "9.0.0"
+            },
+            {
+              "fixed": "9.5.8"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "High",
+    "cpes": [
+      "cpe:2.3:a:elasticsearch:kibana:*:*:*:*:*:node.js:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://discuss.elastic.co/t/392689"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156814"
+    }
+  ],
+  "published": "2026-12-30T17:49:23.020Z",
+  "modified": "2026-12-30T18:18:06.657Z"
+}

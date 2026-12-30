@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-couchdb-2026-147182",
+  "summary": "Apache CouchDB: Potential Credential and Document Disclosure",
+  "details": "Unconditional use of config input in replicator in Apache CouchDB 3.5.3 and below on all platforms allows an authenticated attacker who can control DNS resolution to cause data exfiltration via replication.\nUsers are recommended to upgrade to version 3.5.4, which fixes this issue.",
+  "aliases": [
+    "CVE-2026-147182"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "couchdb",
+        "purl": "pkg:bitnami/couchdb"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:H/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:U/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:N/AU:Y/R:U/V:D/RE:L/U:Amber"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "3.5.4"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Low",
+    "cpes": [
+      "cpe:2.3:a:apache:couchdb:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "http://www.openwall.com/lists/oss-security/2026/12/22/26"
+    },
+    {
+      "type": "WEB",
+      "url": "https://lists.apache.org/thread/1djqjz654p7ytvwdoph7wdmfghrxv4v1"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147182"
+    }
+  ],
+  "published": "2026-12-30T17:39:40.295Z",
+  "modified": "2026-12-30T18:18:06.657Z"
+}
