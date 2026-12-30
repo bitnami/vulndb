@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-couchdb-2026-147195",
+  "summary": "Apache CouchDB: Low-privilege atom-table exhaustion via replication socket_options/ibrowse_options",
+  "details": "Improper input validation in HTTP layer in Apache CouchDB 3.5.3 and below on all platforms allows an unauthenticated attacker to cause a denial of service for authenticated users via memory exhaustion.\nUsers are recommended to upgrade to version 3.5.4, which fixes this issue.",
+  "aliases": [
+    "CVE-2026-147195"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "couchdb",
+        "purl": "pkg:bitnami/couchdb"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:N/AU:N/R:A/V:D/RE:L/U:Red"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "3.5.4"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "High",
+    "cpes": [
+      "cpe:2.3:a:apache:couchdb:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "http://www.openwall.com/lists/oss-security/2026/12/22/28"
+    },
+    {
+      "type": "WEB",
+      "url": "https://lists.apache.org/thread/nf18nrf4bgfh774j12bwkdhnqmtm1zxz"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147195"
+    }
+  ],
+  "published": "2026-12-30T08:39:28.529Z",
+  "modified": "2026-12-30T09:14:58.680Z"
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-elk-2026-151014",
+  "summary": "Asymmetric Resource Consumption in Kibana Leading to Denial of Service",
+  "details": "A vulnerability was discovered in Kibana where processing a specially crafted payload can lead to asymmetric resource consumption. An authenticated user can submit a specially crafted ES|QL query that causes excessive CPU consumption, making the product unresponsive to other requests and resulting in a denial of service. Depending on the payload, the instance may remain unresponsive indefinitely, requiring a manual restart to recover.",
+  "aliases": [
+    "CVE-2026-151014"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "elk",
+        "purl": "pkg:bitnami/elk"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "8.19.0"
+            },
+            {
+              "fixed": "8.19.27"
+            },
+            {
+              "introduced": "9.1.0"
+            },
+            {
+              "fixed": "9.5.8"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:elasticsearch:kibana:*:*:*:*:*:node.js:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://discuss.elastic.co/t/392684"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151014"
+    }
+  ],
+  "published": "2026-12-30T08:41:21.598Z",
+  "modified": "2026-12-30T09:14:58.680Z"
+}
