@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-grafana-2026-110329",
+  "summary": "Grafana Plugin Frontend Sandbox Escape",
+  "details": "The Grafana Plugin Frontend Sandbox could be escaped by a sandboxed plugin. The sandbox's interception of the DOM insertion methods append(), prepend(), before() and after() filtered only <iframe> elements and did not route <script> elements through the sandboxed loader the way appendChild() does. Because the sandbox intentionally exposes the live document.head element, a sandboxed (including unsigned) plugin could insert a <script> via document.head.append() and have it execute in the Grafana host-page realm, escaping the sandbox and running arbitrary JavaScript with the privileges of the current user's session. The Plugin Frontend Sandbox is an opt-in public-preview hardening feature; it must be explicitly enabled for a plugin, and a non-sandboxed plugin already executes in the host realm by design.",
+  "aliases": [
+    "CVE-2026-110329"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "grafana",
+        "purl": "pkg:bitnami/grafana"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "11.5.0"
+            },
+            {
+              "fixed": "12.4.18"
+            },
+            {
+              "introduced": "13.0.0"
+            },
+            {
+              "fixed": "13.0.16"
+            },
+            {
+              "introduced": "13.1.0"
+            },
+            {
+              "fixed": "13.1.13"
+            },
+            {
+              "introduced": "13.2.0"
+            },
+            {
+              "fixed": "13.2.9"
+            },
+            {
+              "introduced": "13.3.0"
+            },
+            {
+              "fixed": "13.3.4"
+            },
+            {
+              "introduced": "13.4.0"
+            },
+            {
+              "fixed": "13.4.1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:grafana:grafana:*:*:*:*:enterprise:*:*:*",
+      "cpe:2.3:a:grafana:grafana:*:*:*:*:*:go:*:*",
+      "cpe:2.3:a:grafana:grafana:*:*:*:*:enterprise:go:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://grafana.com/security/security-advisories/cve-2026-110329"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110329"
+    }
+  ],
+  "published": "2026-12-30T11:42:54.655Z",
+  "modified": "2026-12-30T12:06:54.376Z"
+}
