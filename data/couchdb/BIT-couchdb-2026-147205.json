@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-couchdb-2026-147205",
+  "summary": "Apache CouchDB: Gzip request bodies inflate to the 4 GB default limit",
+  "details": "Improper application of resource allocation limiting HTTP layer in Apache CouchDB 3.5.3 and below on all platforms allows an unauthenticated attacker to cause a denial of service via gzip compression.\nUsers are recommended to upgrade to version 3.5.4, which fixes this issue.",
+  "aliases": [
+    "CVE-2026-147205"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "couchdb",
+        "purl": "pkg:bitnami/couchdb"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:U/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:N/AU:Y/R:A/V:D/RE:L/U:Red"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "3.5.4"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:apache:couchdb:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "http://www.openwall.com/lists/oss-security/2026/12/22/32"
+    },
+    {
+      "type": "WEB",
+      "url": "https://lists.apache.org/thread/d0mo31fh05s5fkr453nrqm0bn15y66nc"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147205"
+    }
+  ],
+  "published": "2026-12-30T23:41:17.376Z",
+  "modified": "2026-12-31T00:05:00.330Z"
+}
