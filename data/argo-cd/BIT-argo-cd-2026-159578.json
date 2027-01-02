@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-argo-cd-2026-159578",
+  "summary": "Argo CD from 2.2.0 before 2.13.0 Unauthenticated pprof Endpoints Exposure",
+  "details": "Argo CD from 2.2.0 before 2.13.0 exposes unauthenticated Go pprof endpoints under /debug/pprof/ on the application controller and API server metrics ports. Attackers with in-cluster network access can download CPU and heap profiles containing sensitive runtime data and trigger resource-consuming profiling.",
+  "aliases": [
+    "CVE-2026-159578"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "argo-cd",
+        "purl": "pkg:bitnami/argo-cd"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "2.2.0"
+            },
+            {
+              "fixed": "2.13.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:linuxfoundation:argo_continuous_delivery:*:*:*:*:*:kubernetes:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/argoproj/argo-cd/commit/26fb098ae85e00dd453eabd010c557f2b34fec3a"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-9mrf-wvv5-62p9"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159578"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/argo-cd-from-2.2.0-before-2.13.0-unauthenticated-pprof-endpoints-exposure"
+    }
+  ],
+  "published": "2027-01-02T08:40:36.594Z",
+  "modified": "2027-01-02T09:19:22.109Z"
+}
