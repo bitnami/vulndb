@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-argo-cd-2026-159571",
+  "summary": "Argo CD 2.9.0 before 3.4.19, 3.5.0 before 3.5.13, and 3.6.0 before 3.6.7 Header Spoofing via Proxy Extensions",
+  "details": "Argo CD from 2.9.0 before 3.4.19, 3.5.13, and 3.6.7 forwards client-supplied identity and target cluster headers to proxy extension backends when it lacks its own values. Authenticated users, including local accounts without groups, can forge Argocd-User-Groups or Argocd-Target-Cluster-URL headers to gain unauthorized roles or redirect backends to attacker-controlled clusters.",
+  "aliases": [
+    "CVE-2026-159571"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "argo-cd",
+        "purl": "pkg:bitnami/argo-cd"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:H/VI:H/VA:N/SC:H/SI:H/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "2.9.0"
+            },
+            {
+              "fixed": "3.4.19"
+            },
+            {
+              "introduced": "3.5.0"
+            },
+            {
+              "fixed": "3.5.13"
+            },
+            {
+              "introduced": "3.6.0"
+            },
+            {
+              "fixed": "3.6.7"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "High",
+    "cpes": [
+      "cpe:2.3:a:linuxfoundation:argo_continuous_delivery:*:*:*:*:*:kubernetes:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-fjhc-m6c2-3224"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159571"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/argo-cd-2.9.0-before-3.4.19-3.5.0-before-3.5.13-and-3.6.0-before-3.6.7-header-spoofing-via-proxy-extensions"
+    }
+  ],
+  "published": "2027-01-02T08:40:26.347Z",
+  "modified": "2027-01-02T09:19:22.109Z"
+}

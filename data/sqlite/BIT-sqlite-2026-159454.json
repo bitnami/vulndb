@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-sqlite-2026-159454",
+  "summary": "SQLite 3.40.0 before 3.55.0 NULL Pointer Dereference via page_is_used() in Recover Extension",
+  "details": "SQLite 3.40.0 before 3.55.0 contains a NULL pointer dereference in recoverPageIsUsed() that allows attackers to cause crashes by supplying crafted database files. Attackers can embed page_is_used() calls in sqlite_schema SQL, such as CREATE TABLE AS SELECT or DEFAULT clauses, to crash the shell or applications running recovery.",
+  "aliases": [
+    "CVE-2026-159454"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "sqlite",
+        "purl": "pkg:bitnami/sqlite"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "3.40.0"
+            },
+            {
+              "fixed": "3.55.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:sqlite:sqlite:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/blob/01405eff1629bd5c9beec071bc6f438d17362b55/ext/recover/sqlite3recover.c#L444-L452"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/blob/01405eff1629bd5c9beec071bc6f438d17362b55/ext/recover/sqlite3recover.c#L703-L712"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/commit/502f7572f0cfbce4f1da930dd883d0fa6b9b5d5e"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159454"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/bugs/forumpost/425a28ca23"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/bugs/forumpost/e89bac97a3"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/releaselog/3_55_0.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/sqlite-3.40.0-before-3.55.0-null-pointer-dereference-via-page-is-used-in-recover-extension"
+    }
+  ],
+  "published": "2027-01-02T09:04:04.792Z",
+  "modified": "2027-01-02T09:19:22.109Z"
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-sqlite-2026-159451",
+  "summary": "SQLite 3.31.0 before 3.55.0 Stack Exhaustion via Nested Generated Columns",
+  "details": "SQLite 3.31.0 before 3.55.0 contains an uncontrolled recursion vulnerability in sqlite3ExprCodeGeneratedColumn() that allows attackers to exhaust the call stack via chained generated columns. Attackers can supply a database file or SQL defining long chains of dependent VIRTUAL generated columns and a trigger, causing the next UPDATE to crash the host process.",
+  "aliases": [
+    "CVE-2026-159451"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "sqlite",
+        "purl": "pkg:bitnami/sqlite"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "3.31.0"
+            },
+            {
+              "fixed": "3.55.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:sqlite:sqlite:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/blob/7bc8f5b4229500618e568e3e1f83b4c9ef9113ab/src/expr.c#L4681-L4710"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/blob/7bc8f5b4229500618e568e3e1f83b4c9ef9113ab/src/expr.c#L4736-L4749"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/commit/4f052ecd7dde7266525963227c88d55db47e1202"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159451"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/bugs/forumpost/05a52a4a1b"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/releaselog/3_55_0.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/sqlite-3.31.0-before-3.55.0-stack-exhaustion-via-nested-generated-columns"
+    }
+  ],
+  "published": "2027-01-02T09:04:00.868Z",
+  "modified": "2027-01-02T09:19:22.109Z"
+}
