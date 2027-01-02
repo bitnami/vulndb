@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-argo-cd-2026-159565",
+  "summary": "Argo CD 1.5.0 before 3.4.15, 3.5.0 before 3.5.9, and 3.6.0 before 3.6.3 Template Injection via Helm releaseName",
+  "details": "Argo CD from 1.5.0 before 3.4.15, 3.5.x before 3.5.9, and 3.6.x before 3.6.3 passes spec.source.helm.releaseName to Helm as a template, disclosing repo-server environment variables such as REDIS_PASSWORD. Attackers who can update a Helm Application, or write a .argocd-source.yaml to its tracked Git repository, can embed Helm template functions to leak values through manifests, error messages, or DNS lookups.",
+  "aliases": [
+    "CVE-2026-159565"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "argo-cd",
+        "purl": "pkg:bitnami/argo-cd"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "1.5.0"
+            },
+            {
+              "fixed": "3.4.15"
+            },
+            {
+              "introduced": "3.5.0"
+            },
+            {
+              "fixed": "3.5.9"
+            },
+            {
+              "introduced": "3.6.0"
+            },
+            {
+              "fixed": "3.6.3"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "High",
+    "cpes": [
+      "cpe:2.3:a:linuxfoundation:argo_continuous_delivery:*:*:*:*:*:kubernetes:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-v2hj-322q-6cg4"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159565"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/argo-cd-1.5.0-before-3.4.15-3.5.0-before-3.5.9-and-3.6.0-before-3.6.3-template-injection-via-helm-releasename"
+    }
+  ],
+  "published": "2027-01-02T11:38:35.831Z",
+  "modified": "2027-01-02T12:17:17.205Z"
+}
