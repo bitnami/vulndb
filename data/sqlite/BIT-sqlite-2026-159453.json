@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-sqlite-2026-159453",
+  "summary": "SQLite before 3.55.0 NULL Pointer Dereference via TEMP Journal in pager_delsuper()",
+  "details": "SQLite before 3.55.0 contains a NULL pointer dereference vulnerability in pager_delsuper() that allows attackers executing SQL statements to crash the host process via a failed multi-database commit. Attackers can trigger a write error, such as exceeding the file size limit on an attached database, causing TEMP pager rollback to pass a NULL journal name to strcmp().",
+  "aliases": [
+    "CVE-2026-159453"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "sqlite",
+        "purl": "pkg:bitnami/sqlite"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:L/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "3.55.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:sqlite:sqlite:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/blob/aa8ecca9f62558ac5af1bc5e6f684eac35071958/src/pager.c#L1762-L1778"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/blob/aa8ecca9f62558ac5af1bc5e6f684eac35071958/src/pager.c#L2659-L2662"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/commit/f44e342908fef5267d5d092fdd863230f8574838"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159453"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/bugs/forumpost/ff753024fc"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/releaselog/3_55_0.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/sqlite-before-3.55.0-null-pointer-dereference-via-temp-journal-in-pager-delsuper"
+    }
+  ],
+  "published": "2027-01-02T12:03:12.998Z",
+  "modified": "2027-01-02T12:17:17.205Z"
+}
