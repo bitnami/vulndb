@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-sqlite-2026-159449",
+  "summary": "SQLite 3.40.0 before 3.55.0 Integer Overflow via kvvfs kvvfsDecode() Run Length",
+  "details": "SQLite 3.40.0 before 3.55.0 contains an integer overflow vulnerability in kvvfsDecode() in the key-value VFS (src/os_kv.c) that allows attackers to bypass length checks with overlong zero-run encodings. Attackers can supply a crafted kvvfs database page or hot journal record whose base-26 run of 'a' digits overflows, passing a negative length to memset() and crashing the process on open or attach.",
+  "aliases": [
+    "CVE-2026-159449"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "sqlite",
+        "purl": "pkg:bitnami/sqlite"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "3.40.0"
+            },
+            {
+              "fixed": "3.55.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:sqlite:sqlite:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/blob/version-3.54.1/src/os_kv.c#L462-L496"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/blob/version-3.54.1/src/os_kv.c#L509-L541"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/commit/033e67e14cbfcbd811394c78751bb6d92295ae75"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159449"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/bugs/forumpost/f61ba1c299"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/bugs/forumpost/fcd560d046"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/releaselog/3_55_0.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/src/info/79c21d651dfa"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/sqlite-3.40.0-before-3.55.0-integer-overflow-via-kvvfs-kvvfsdecode-run-length"
+    }
+  ],
+  "published": "2027-01-02T15:03:59.817Z",
+  "modified": "2027-01-02T15:18:49.404Z"
+}

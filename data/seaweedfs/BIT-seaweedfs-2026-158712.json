@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-seaweedfs-2026-158712",
+  "summary": "SeaweedFS through 4.59 Missing Authorization via Multipart .uploads Part Keys",
+  "details": "SeaweedFS through 4.59 contains a missing authorization vulnerability in the S3 API that allows authenticated users to directly access multipart staging part keys under the .uploads folder. Attackers with shared bucket access can list, read, copy, overwrite, inject, or delete another identity's multipart upload parts, bypassing s3:GetIncompleteUpload checks to tamper with assembled objects.",
+  "aliases": [
+    "CVE-2026-158712"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "seaweedfs",
+        "purl": "pkg:bitnami/seaweedfs"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "4.60.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:seaweedfs:seaweedfs:*:*:*:*:*:go:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/seaweedfs/seaweedfs/blob/4.59/weed/s3api/s3_constants/header.go#L249-L265"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/seaweedfs/seaweedfs/blob/4.59/weed/s3api/s3api_object_handlers_list.go#L427-L430"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/seaweedfs/seaweedfs/commit/7a34e950a81b435e5c37b6b36c14426b91107aca"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/seaweedfs/seaweedfs/pull/14141"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158712"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/seaweedfs-through-4.59-missing-authorization-via-multipart-uploads-part-keys"
+    }
+  ],
+  "published": "2027-01-02T15:02:33.685Z",
+  "modified": "2027-01-02T15:18:49.404Z"
+}
