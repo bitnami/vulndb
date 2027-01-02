@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-sqlite-2026-159455",
+  "summary": "SQLite before 3.55.0 Use-After-Free via zipfile Extension zipfileUpdate()",
+  "details": "SQLite before 3.55.0 contains a use-after-free vulnerability in the zipfile virtual table extension that allows attackers to read freed heap memory by renaming archive entries with UPDATE OR REPLACE. Attackers who can execute SQL on a connection with a zipfile table can issue such an UPDATE while a SELECT cursor is open, causing zipfileNext() to access freed memory and crash the host process.",
+  "aliases": [
+    "CVE-2026-159455"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "sqlite",
+        "purl": "pkg:bitnami/sqlite"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "3.55.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:sqlite:sqlite:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/blob/3c3247da8d134e14fb760583cfba217b0e183e46/ext/misc/zipfile.c#L1828-L1839"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/commit/0efadf7bafc7f485ac97e7768e26116d0ac8b72d"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159455"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/bugs/forumpost/4fd61bc29f"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/releaselog/3_55_0.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/sqlite-before-3.55.0-use-after-free-via-zipfile-extension-zipfileupdate"
+    }
+  ],
+  "published": "2027-01-02T15:04:07.075Z",
+  "modified": "2027-01-02T15:18:49.404Z"
+}

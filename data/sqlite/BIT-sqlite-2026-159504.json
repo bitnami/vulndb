@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.6.2",
+  "id": "BIT-sqlite-2026-159504",
+  "summary": "SQLite before 3.55.0 Out-of-Bounds Read via FTS5 fts5PoslistBlob()",
+  "details": "SQLite before 3.55.0 built with FTS5 contains an out-of-bounds read vulnerability that allows attackers able to execute SQL to read past position-list bounds by triggering a truncated blob in fts5PoslistBlob(). Attackers can lower PRAGMA hard_heap_limit, configure an FTS5 rank function, and run a MATCH query with ORDER BY rank and snippet() to crash the host process.",
+  "aliases": [
+    "CVE-2026-159504"
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Bitnami",
+        "name": "sqlite",
+        "purl": "pkg:bitnami/sqlite"
+      },
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "3.55.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Medium",
+    "cpes": [
+      "cpe:2.3:a:sqlite:sqlite:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/fts5/fts5_main.c#L2993-L3044"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/fts5/fts5_main.c#L3074-L3080"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/sqlite/sqlite/commit/8f1b2bcb9a13fd602ace80a8f256c7ce74b40dd5"
+    },
+    {
+      "type": "WEB",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159504"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/bugs/forumpost/af308aeff6"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/releaselog/3_55_0.html"
+    },
+    {
+      "type": "WEB",
+      "url": "https://sqlite.org/src/info/89be7c6f64daacf6b"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/sqlite-before-3.55.0-out-of-bounds-read-via-fts5-fts5poslistblob"
+    }
+  ],
+  "published": "2027-01-02T15:04:16.667Z",
+  "modified": "2027-01-02T15:18:49.404Z"
+}
